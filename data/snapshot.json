@@ -1,0 +1,1056 @@
+{
+  "generatedAt": "2026-12-23T06:49:45+00:00",
+  "sourceDir": "./materials",
+  "subjects": [
+    "操作系统",
+    "数据结构",
+    "计算机组成原理",
+    "计算机网络"
+  ],
+  "nodes": [
+    {
+      "id": "数据结构::0001",
+      "subject": "数据结构",
+      "number": 1,
+      "code": "01",
+      "title": "静态数组",
+      "normTitle": "静态数组",
+      "searchText": "静态数组\n静态数组\n1\n01_静态数组.cpp\n#include<stdio.h>\n#define maxsize 10\ntypedef int elemtype;\ntypedef struct {\n    elemtype data[maxsize];\n    int length;\n}sqlist;\nvoid initlist(sqlist & l){\n    for(int i=0;i<maxsize;i++)\n        l.data[i] = 0;\n    l.length = 0;\n}\nint main(){\n    sqlist l;\n    initlist(l);\n}\n",
+      "files": [
+        {
+          "path": "数据结构/01_静态数组.cpp",
+          "name": "01_静态数组.cpp",
+          "ext": ".cpp",
+          "size": 275,
+          "content": "#include<stdio.h>\n#define MaxSize 10\ntypedef int ElemType;\ntypedef struct {\n    ElemType data[MaxSize];\n    int length;\n}SqList;\nvoid InitList(SqList & L){\n    for(int i=0;i<MaxSize;i++)\n        L.data[i] = 0;\n    L.length = 0;\n}\nint main(){\n    SqList L;\n    InitList(L);\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0002",
+      "subject": "数据结构",
+      "number": 2,
+      "code": "02",
+      "title": "顺序表动态分配",
+      "normTitle": "顺序表动态分配",
+      "searchText": "顺序表动态分配\n顺序表动态分配\n2\n02_顺序表动态分配.cpp\n#include<stdio.h>\n#include<stdlib.h>\n#define initsize 10 //默认的最大长度\n\ntypedef struct{\n    int *data;   //指示动态分配数组的指针\n    int maxsize; //顺序表的最大容量\n    int length;  //顺序表的当前长度\n}seqlist;\n\n//顺序表的初始化\nvoid initlist(seqlist &l){\n    //用malloc函数申请一片连续的存储空间\n    l.data = (int *)malloc(initsize*sizeof(int));\n    l.length =0;\n    l.maxsize=initsize;\n}\n\n//增加顺序表的长度\nvoid increasesize(seqlist &l,int len){\n    int *p = l.data;\n    l.data = (int *)malloc((l.maxsize+len)*sizeof(int));\n    for(int i=0;i<l.length;i++){\n        l.data[i] = p[i];    //将数据复制到新的区域\n    }\n    l.maxsize = l.maxsize + len;    //顺序表最大长度增加len\n    free(p);    //释放原来的内存空间\n}\n\n",
+      "files": [
+        {
+          "path": "数据结构/02_顺序表动态分配.cpp",
+          "name": "02_顺序表动态分配.cpp",
+          "ext": ".cpp",
+          "size": 813,
+          "content": "#include<stdio.h>\n#include<stdlib.h>\n#define InitSize 10 //默认的最大长度\n\ntypedef struct{\n    int *data;   //指示动态分配数组的指针\n    int MaxSize; //顺序表的最大容量\n    int length;  //顺序表的当前长度\n}SeqList;\n\n//顺序表的初始化\nvoid InitList(SeqList &L){\n    //用malloc函数申请一片连续的存储空间\n    L.data = (int *)malloc(InitSize*sizeof(int));\n    L.length =0;\n    L.MaxSize=InitSize;\n}\n\n//增加顺序表的长度\nvoid IncreaseSize(SeqList &L,int len){\n    int *p = L.data;\n    L.data = (int *)malloc((L.MaxSize+len)*sizeof(int));\n    for(int i=0;i<L.length;i++){\n        L.data[i] = p[i];    //将数据复制到新的区域\n    }\n    L.MaxSize = L.MaxSize + len;    //顺序表最大长度增加len\n    free(p);    //释放原来的内存空间\n}\n\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0003",
+      "subject": "数据结构",
+      "number": 3,
+      "code": "03",
+      "title": "顺序表的插入删除",
+      "normTitle": "顺序表的插入删除",
+      "searchText": "顺序表的插入删除\n顺序表的插入删除\n3\n03_顺序表的插入删除.cpp\n#include<stdio.h>\n#define maxsize 10\ntypedef int elemtype;\n// 定义一个静态数组\ntypedef struct {\n    elemtype data[maxsize];\n    int length;\n}sqlist;\n\n//静态数组的初始化\nvoid initlist(sqlist &l){\n    for(int i =0;i<=maxsize;i++){\n        l.data[i] = 0;\n    }\n    l.length = 0;\n}\n\n//静态数组的插入\nbool listinsert(sqlist &l,int i,elemtype e){\n    if(i<1 || i>l.length+1){//判断i的取值是否是有效的\n        return false;\n    }\n    if(l.length >= maxsize){  //判断这个表是不是满了\n        return false;\n    }\n    for(int l = l.length;l >= i;l--){\n        l.data[l] = l.data[l-1];   //把第i个元素和之后的元素向后移\n    }\n    l.data[i-1] = e;    //在第i个位置插入e\n    l.length++;       //表长加1\n    return true; \n}  \n\n//静态数组的删除\nbool listdelete(sqlist &l,int i,elemtype &e){\n    if(i>l.length || i < 1){\n        return false;\n    }\n    e = l.data[i-1];   //把第i哥元素传送给e\n    for (int j = i;j < l.length;j++){\n        l.data[i-1] = l.data[i];      //给第i个位置后的元素往前移\n    }\n    l.length--;     //长度减少1\n    return true;\n}\nint main(){\n    sqlist l;\n    initlist(l);\n    listinsert(l,1,1);\n    return 0;\n}",
+      "files": [
+        {
+          "path": "数据结构/03_顺序表的插入删除.cpp",
+          "name": "03_顺序表的插入删除.cpp",
+          "ext": ".cpp",
+          "size": 1218,
+          "content": "#include<stdio.h>\n#define MaxSize 10\ntypedef int Elemtype;\n// 定义一个静态数组\ntypedef struct {\n    Elemtype data[MaxSize];\n    int length;\n}SqList;\n\n//静态数组的初始化\nvoid InitList(SqList &L){\n    for(int i =0;i<=MaxSize;i++){\n        L.data[i] = 0;\n    }\n    L.length = 0;\n}\n\n//静态数组的插入\nbool ListInsert(SqList &L,int i,Elemtype e){\n    if(i<1 || i>L.length+1){//判断i的取值是否是有效的\n        return false;\n    }\n    if(L.length >= MaxSize){  //判断这个表是不是满了\n        return false;\n    }\n    for(int l = L.length;l >= i;l--){\n        L.data[l] = L.data[l-1];   //把第i个元素和之后的元素向后移\n    }\n    L.data[i-1] = e;    //在第i个位置插入e\n    L.length++;       //表长加1\n    return true; \n}  \n\n//静态数组的删除\nbool ListDelete(SqList &L,int i,Elemtype &e){\n    if(i>L.length || i < 1){\n        return false;\n    }\n    e = L.data[i-1];   //把第i哥元素传送给e\n    for (int j = i;j < L.length;j++){\n        L.data[i-1] = L.data[i];      //给第i个位置后的元素往前移\n    }\n    L.length--;     //长度减少1\n    return true;\n}\nint main(){\n    SqList L;\n    InitList(L);\n    ListInsert(L,1,1);\n    return 0;\n}"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0004",
+      "subject": "数据结构",
+      "number": 4,
+      "code": "04",
+      "title": "顺序表的查找",
+      "normTitle": "顺序表的查找",
+      "searchText": "顺序表的查找\n顺序表的查找\n4\n04_顺序表的查找.cpp\n#include<stdio.h>\n#define maxsize 10\ntypedef int elemtype;\ntypedef struct {\n    elemtype data[maxsize];\n    int length;\n}sqlist;\n\n\n//按位查找\nelemtype getelem(sqlist l, int i){\n    if(i<1 || i>l.length){\n        return false;\n    }\n    return l.data[i-1];\n}\n\n\n//按值查找\nint locateelem(sqlist l,elemtype e){\n    // if (l.length == 0) return 0;  //不需要\n    for(int i=0;i<l.length;i++){\n        if(l.data[i] == e){ \n            return i+1;\n        }\n    }\n    return 0;\n}",
+      "files": [
+        {
+          "path": "数据结构/04_顺序表的查找.cpp",
+          "name": "04_顺序表的查找.cpp",
+          "ext": ".cpp",
+          "size": 482,
+          "content": "#include<stdio.h>\n#define MaxSize 10\ntypedef int ElemType;\ntypedef struct {\n    ElemType data[MaxSize];\n    int length;\n}SqList;\n\n\n//按位查找\nElemType GetElem(SqList L, int i){\n    if(i<1 || i>L.length){\n        return false;\n    }\n    return L.data[i-1];\n}\n\n\n//按值查找\nint LocateElem(SqList L,ElemType e){\n    // if (L.length == 0) return 0;  //不需要\n    for(int i=0;i<L.length;i++){\n        if(L.data[i] == e){ \n            return i+1;\n        }\n    }\n    return 0;\n}"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0005",
+      "subject": "数据结构",
+      "number": 5,
+      "code": "05",
+      "title": "单链表的定义和初始化",
+      "normTitle": "单链表的定义和初始化",
+      "searchText": "单链表的定义和初始化\n单链表的定义和初始化\n5\n05_单链表的定义和初始化.cpp\n#include<stdio.h>\n#include<stdlib.h>\ntypedef int elemtype;\ntypedef struct {\n    elemtype data;   //每个节点存放一个数据\n    struct lnode *next;    //指针指向下一个节点\n}lnode,*linklist;     //用lnode来强调这个是一个节点 用linklist来强调这个是一个单链表\n\n//初始化一个单链表（不带头节点）\nbool initlist(linklist &l){\n    l = null;      //空表 暂时没有任何的节点\n    return true;\n}\n\n//判断是否为空（不带头节点）\nbool empty(linklist l){\n    return (l == null);\n}\n\n//带头节点初始化\nbool initlist2(linklist &l){\n    l = (lnode *)malloc(sizeof(lnode));  //分配一个头节点\n    if(l == null)\n        return false;  //内存空间不足\n    l->next = null;  //头节点之后暂时还没有分配节点\n    return true;\n}\n//带头节点指针的判空\nbool empty2(linklist l){\n    return(l->next ==null);\n}\nint main(){\n    linklist l;  //这个时候只是开辟了空间 还没有去创建一个节点\n    initlist(l);\n}",
+      "files": [
+        {
+          "path": "数据结构/05_单链表的定义和初始化.cpp",
+          "name": "05_单链表的定义和初始化.cpp",
+          "ext": ".cpp",
+          "size": 1005,
+          "content": "#include<stdio.h>\n#include<stdlib.h>\ntypedef int ElemType;\ntypedef struct {\n    ElemType data;   //每个节点存放一个数据\n    struct LNode *next;    //指针指向下一个节点\n}LNode,*LinkList;     //用LNode来强调这个是一个节点 用LinkList来强调这个是一个单链表\n\n//初始化一个单链表（不带头节点）\nbool InitList(LinkList &L){\n    L = NULL;      //空表 暂时没有任何的节点\n    return true;\n}\n\n//判断是否为空（不带头节点）\nbool empty(LinkList L){\n    return (L == NULL);\n}\n\n//带头节点初始化\nbool InitList2(LinkList &L){\n    L = (LNode *)malloc(sizeof(LNode));  //分配一个头节点\n    if(L == NULL)\n        return false;  //内存空间不足\n    L->next = NULL;  //头节点之后暂时还没有分配节点\n    return true;\n}\n//带头节点指针的判空\nbool empty2(LinkList L){\n    return(L->next ==NULL);\n}\nint main(){\n    LinkList L;  //这个时候只是开辟了空间 还没有去创建一个节点\n    InitList(L);\n}"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0006",
+      "subject": "数据结构",
+      "number": 6,
+      "code": "06",
+      "title": "单链表的插入和删除",
+      "normTitle": "单链表的插入和删除",
+      "searchText": "单链表的插入和删除\n单链表的插入和删除\n6\n06_单链表的插入和删除.cpp\n#include<stdio.h>\n#include<stdlib.h>\n#include<tool.h>\n#define maxsize 10\ntypedef int elemtype;\ntypedef struct lnode {\n    elemtype data;\n    struct lnode *next;\n}lnode,*linklist;\n\n//单链表的插入操作（按照位序插入，带头节点）平均时间复杂度是o(n)\nbool listinsert(linklist &l,int i,elemtype e){\n    if(i<1) return false;\n    lnode *p;     //指针p指向的是当前的结点\n    int j = 0;    //当前的节点的位置\n    p = l;       //p指向头节点，头节点是第0个节点（不存数据）\n    while(p != null && j < i-1){\n        p = p->next;    //让p指针依次进行扫描\n        j++;\n    }\n    if(p==null) return false;  //i的值 不合法\n    lnode *s = (lnode *)malloc(sizeof(lnode));\n    s->data = e;\n    s->next = p->next;\n    p->next = s;\n    return true;\n}\n\n//单链表的插入操作（按位序插入，不带头节点）平均时间复杂度是o(n)\nbool listinsert2(linklist &l,int i,elemtype e){\n    if(i<1) return false;\n    if(i==1){  //因为是没有头节点的单链表，所以当i=1时，直接在链表的头部插入\n        lnode *s = (lnode *)malloc(sizeof(lnode));\n        s->data = e;\n        s->next = l;\n        l = s;\n        return true;\n    }\n    lnode *p;     //指针p指向的是当前的结点\n    int j = 1;    //当前的节点的位置\n    p = l;       //p指向头节点\n    while(p != null && j < i-1){\n        p = p->next;\n        j++;\n    }\n    //insertnextnode(p,e)\n    if(p==null) return false;  //i的值 不合法\n    lnode *s = (lnode *)malloc(sizeof(lnode));\n    s->data = e;\n    s->next = p->next;\n    p->next = s;\n    return true;\n}\n\n//单链表的后插操作  时间复杂度是o(1)\nbool insertnextnode(lnode *l,elemtype e){\n    if(l == null) return false;\n    lnode * s = (lnode *)malloc(sizeof(lnode));\n    if(s == null) return false;  //内存不足\n    s->data = e;\n    s->next = l->next;\n    l->next = s;\n    return true;\n}\n\n//单链表的前插操作（利用后插操作 然后给数值交换位置）//时间复杂度是o(1)\nbool insertpriornode(lnode * l,elemtype e){\n    if(l == null) return false;\n    lnode * s = (lnode *)malloc(sizeof(lnode));\n    if(s == null) return false;\n    s->next = l->next;\n    l->next = s;\n    s->data = l->data;\n    l->data = e;\n    return true;\n}\n\n//单链表的删除操作\nbool listdelete(linklist &l,int i,elemtype &e){\n    if(i < 1) return false;\n    lnode *p;\n    p = l;\n    int j =0;\n    while(p != null && j < i-1){\n        p = p->next;\n        j++;\n    }\n    if(p == null) return false;\n    if(p->next == null) return false;\n    lnode *q = p->next;\n    e = q->data;\n    p->next = q->next;\n    free(q);\n    return true;\n}\n\n//删除指定节点p  时间复杂度是o(1) 有bug 只能当p不是最后一个节点的时候使用 \nbool deletenode(lnode *p){\n    if(p == null) return false;\n    lnode *q = p->next;\n    p->data = q->data;\n    p->next = q->next;\n    free(q);\n    return true;\n}",
+      "files": [
+        {
+          "path": "数据结构/06_单链表的插入和删除.cpp",
+          "name": "06_单链表的插入和删除.cpp",
+          "ext": ".cpp",
+          "size": 2932,
+          "content": "#include<stdio.h>\n#include<stdlib.h>\n#include<tool.h>\n#define MaxSize 10\ntypedef int ElemType;\ntypedef struct LNode {\n    ElemType data;\n    struct LNode *next;\n}LNode,*Linklist;\n\n//单链表的插入操作（按照位序插入，带头节点）平均时间复杂度是O(n)\nbool ListInsert(Linklist &L,int i,ElemType e){\n    if(i<1) return false;\n    LNode *p;     //指针p指向的是当前的结点\n    int j = 0;    //当前的节点的位置\n    p = L;       //p指向头节点，头节点是第0个节点（不存数据）\n    while(p != NULL && j < i-1){\n        p = p->next;    //让p指针依次进行扫描\n        j++;\n    }\n    if(p==NULL) return false;  //i的值 不合法\n    LNode *s = (LNode *)malloc(sizeof(LNode));\n    s->data = e;\n    s->next = p->next;\n    p->next = s;\n    return true;\n}\n\n//单链表的插入操作（按位序插入，不带头节点）平均时间复杂度是O(n)\nbool ListInsert2(Linklist &L,int i,ElemType e){\n    if(i<1) return false;\n    if(i==1){  //因为是没有头节点的单链表，所以当i=1时，直接在链表的头部插入\n        LNode *s = (LNode *)malloc(sizeof(LNode));\n        s->data = e;\n        s->next = L;\n        L = s;\n        return true;\n    }\n    LNode *p;     //指针p指向的是当前的结点\n    int j = 1;    //当前的节点的位置\n    p = L;       //p指向头节点\n    while(p != NULL && j < i-1){\n        p = p->next;\n        j++;\n    }\n    //InsertNextNode(p,e)\n    if(p==NULL) return false;  //i的值 不合法\n    LNode *s = (LNode *)malloc(sizeof(LNode));\n    s->data = e;\n    s->next = p->next;\n    p->next = s;\n    return true;\n}\n\n//单链表的后插操作  时间复杂度是O(1)\nbool InsertNextNode(LNode *L,ElemType e){\n    if(L == NULL) return false;\n    LNode * s = (LNode *)malloc(sizeof(LNode));\n    if(s == NULL) return false;  //内存不足\n    s->data = e;\n    s->next = L->next;\n    L->next = s;\n    return true;\n}\n\n//单链表的前插操作（利用后插操作 然后给数值交换位置）//时间复杂度是O(1)\nbool InsertPriorNode(LNode * L,ElemType e){\n    if(L == NULL) return false;\n    LNode * s = (LNode *)malloc(sizeof(LNode));\n    if(s == NULL) return false;\n    s->next = L->next;\n    L->next = s;\n    s->data = L->data;\n    L->data = e;\n    return true;\n}\n\n//单链表的删除操作\nbool ListDelete(Linklist &L,int i,ElemType &e){\n    if(i < 1) return false;\n    LNode *p;\n    p = L;\n    int j =0;\n    while(p != NULL && j < i-1){\n        p = p->next;\n        j++;\n    }\n    if(p == NULL) return false;\n    if(p->next == NULL) return false;\n    LNode *q = p->next;\n    e = q->data;\n    p->next = q->next;\n    free(q);\n    return true;\n}\n\n//删除指定节点p  时间复杂度是O(1) 有bug 只能当p不是最后一个节点的时候使用 \nbool DeleteNode(LNode *p){\n    if(p == NULL) return false;\n    LNode *q = p->next;\n    p->data = q->data;\n    p->next = q->next;\n    free(q);\n    return true;\n}"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0007",
+      "subject": "数据结构",
+      "number": 7,
+      "code": "07",
+      "title": "单链表的查找和求表长",
+      "normTitle": "单链表的查找和求表长",
+      "searchText": "单链表的查找和求表长\n单链表的查找和求表长\n7\n07_单链表的查找和求表长.cpp\n#include<stdio.h>\n#include<stdlib.h>\n#include<tool.h>\ntypedef int elemtype;\ntypedef struct lnode{\n    elemtype data;\n    lnode * next;\n}lnode,*linklist;\n\n//按位查找 带回第i个元素. 平均时间复杂度是o(n)\nlnode * getelem(linklist l,int e){\n    if(e<1) return null;\n    int j = 0;\n    lnode * p = l;\n    while(p != null && j < e){\n        p = p->next;\n        j++;\n    }\n    return p;\n}\n\n//按值查找。 时间复杂度是o(n)\nlnode *locateelem(linklist l,elemtype e){\n    lnode *p = l->next;\n\n    //从第一个节点查数据为e的结点\n    while(p != null && p->data != e){\n        p=p->next;\n    }\n    return p;\n}\n\n//求表长。时间复杂度=o(n)\nint length(linklist l){\n    int len = 0;\n    lnode *p = l;\n    while(p->next != null){\n        p = p->next;\n        len++;\n    }\n    return len;\n}",
+      "files": [
+        {
+          "path": "数据结构/07_单链表的查找和求表长.cpp",
+          "name": "07_单链表的查找和求表长.cpp",
+          "ext": ".cpp",
+          "size": 817,
+          "content": "#include<stdio.h>\n#include<stdlib.h>\n#include<tool.h>\ntypedef int Elemtype;\ntypedef struct LNode{\n    Elemtype data;\n    LNode * next;\n}LNode,*LinkList;\n\n//按位查找 带回第i个元素. 平均时间复杂度是O(n)\nLNode * GetElem(LinkList L,int e){\n    if(e<1) return NULL;\n    int j = 0;\n    LNode * p = L;\n    while(p != NULL && j < e){\n        p = p->next;\n        j++;\n    }\n    return p;\n}\n\n//按值查找。 时间复杂度是O(n)\nLNode *locateElem(LinkList L,ElemType e){\n    LNode *p = L->next;\n\n    //从第一个节点查数据为e的结点\n    while(p != NULL && p->data != e){\n        p=p->next;\n    }\n    return p;\n}\n\n//求表长。时间复杂度=O(n)\nint length(LinkList L){\n    int len = 0;\n    LNode *p = L;\n    while(p->next != NULL){\n        p = p->next;\n        len++;\n    }\n    return len;\n}"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0008",
+      "subject": "数据结构",
+      "number": 8,
+      "code": "08",
+      "title": "单链表的建立",
+      "normTitle": "单链表的建立",
+      "searchText": "单链表的建立\n单链表的建立\n8\n08_单链表的建立.cpp\n#include<stdio.h>\n#include<stdlib.h>\ntypedef int elemtype;\ntypedef struct lnode{\n    elemtype data;\n    struct lnode * next;\n}lnode,*linklist;\n\nbool initlist(linklist &l){\n    l = (lnode *)malloc(sizeof(lnode));\n    if(l == null) return false;\n    l->next == null;\n    return true;\n}\n\n//尾插法建立单链表\nbool list_tailinsert(linklist &l){\n    int x;     //设置插入的值的类型\n    l = (lnode *)malloc(sizeof(lnode));    //创建一个头节点\n    lnode * s,* r =l;   //r为表尾指针\n    scanf(\"%d\",&x);\n    while(x != 9999){\n        s = (lnode *)malloc(sizeof(lnode));\n        if(s == null) return false;\n        s->data = x;\n        r->next = s;     //给节点连接起来\n        r = s;             //等待下一次连接\n        scanf(\"%d\",&x);\n    }\n    r->next = null;\n    return true;\n}\n\n\n//头插法建立单链表。可以用于单链表的逆置\nbool list_headinsert(linklist &l){\n    initlist(l);\n    int x;\n\n    scanf(\"%d\",&x);\n    while(x != 99999){\n        lnode * s = (lnode*)malloc(sizeof(lnode));\n        if(s == null) return false;\n        s->data = x;\n        s->next = l->next;\n        l->next = s;\n        scanf(\"%d\",&x);\n    }\n    return true;\n}",
+      "files": [
+        {
+          "path": "数据结构/08_单链表的建立.cpp",
+          "name": "08_单链表的建立.cpp",
+          "ext": ".cpp",
+          "size": 1187,
+          "content": "#include<stdio.h>\n#include<stdlib.h>\ntypedef int Elemtype;\ntypedef struct LNode{\n    Elemtype data;\n    struct LNode * next;\n}LNode,*LinkList;\n\nbool InitList(LinkList &L){\n    L = (LNode *)malloc(sizeof(LNode));\n    if(L == NULL) return false;\n    L->next == NULL;\n    return true;\n}\n\n//尾插法建立单链表\nbool List_TailInsert(LinkList &L){\n    int x;     //设置插入的值的类型\n    L = (LNode *)malloc(sizeof(LNode));    //创建一个头节点\n    LNode * s,* r =L;   //r为表尾指针\n    scanf(\"%d\",&x);\n    while(x != 9999){\n        s = (LNode *)malloc(sizeof(LNode));\n        if(s == NULL) return false;\n        s->data = x;\n        r->next = s;     //给节点连接起来\n        r = s;             //等待下一次连接\n        scanf(\"%d\",&x);\n    }\n    r->next = NULL;\n    return true;\n}\n\n\n//头插法建立单链表。可以用于单链表的逆置\nbool List_HeadInsert(LinkList &L){\n    InitList(L);\n    int x;\n\n    scanf(\"%d\",&x);\n    while(x != 99999){\n        LNode * s = (LNode*)malloc(sizeof(LNode));\n        if(s == NULL) return false;\n        s->data = x;\n        s->next = L->next;\n        L->next = s;\n        scanf(\"%d\",&x);\n    }\n    return true;\n}"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0009",
+      "subject": "数据结构",
+      "number": 9,
+      "code": "09",
+      "title": "双链表",
+      "normTitle": "双链表",
+      "searchText": "双链表\n双链表\n9\n09_双链表.cpp\n#include<stdio.h>\n#include<stdlib.h>\ntypedef int elemtype; \ntypedef struct dnode{\n    elemtype data;\n    struct dnode *prior,*next; \n}dnode,*dlinklist;\n\n//双链表的初始化\nbool initdlinklist(dlinklist &l){\n    l = (dnode *)malloc(sizeof(dnode));\n    if(l == null) return false;\n    l->next = null;\n    l->prior = null;\n    return true; \n}\n\n//双链表的判空\nbool empty(dlinklist l){\n    if(l->next == null) return true;\n    else {\n        return false;\n    }\n}\n\n//在p节点之后插入s节点\nbool insertnextdnode(dnode* p,dnode* s){\n    if(p == nullptr || s == nullptr) return false;\n    s->next = p->next;\n    if(p->next != null) s = p->next->prior;  //注意 p 可能没有后继节点\n    s->prior = p;\n    p->next =s;\n    return true;\n}\n//删除p节点的后继节点\nbool deletednode(dnode *p){\n    if(p == null) return false;\n    dnode *s = p->next;\n    if(s == null) return false;  //p 有没有后继节点\n    p->next = s->next;\n    if(s->next != null) s->next->prior = p;  //看p节点的后继节点还有没有后继节点\n    free(s);  //释放节点空间\n    return true;\n}\n\n//销毁整个链表\nbool destorydlist(dlinklist &l){\n    while(l->next != null){\n        deletednode(l);\n    }\n    free(l);  //释放头节点\n    l == null;  //头指针指向null\n}",
+      "files": [
+        {
+          "path": "数据结构/09_双链表.cpp",
+          "name": "09_双链表.cpp",
+          "ext": ".cpp",
+          "size": 1283,
+          "content": "#include<stdio.h>\n#include<stdlib.h>\ntypedef int ElemType; \ntypedef struct DNode{\n    ElemType data;\n    struct DNode *prior,*next; \n}DNode,*DLinkList;\n\n//双链表的初始化\nbool InitDLinkList(DLinkList &L){\n    L = (DNode *)malloc(sizeof(DNode));\n    if(L == NULL) return false;\n    L->next = NULL;\n    L->prior = NULL;\n    return true; \n}\n\n//双链表的判空\nbool Empty(DLinkList L){\n    if(L->next == NULL) return true;\n    else {\n        return false;\n    }\n}\n\n//在p节点之后插入s节点\nbool InsertNextDNode(DNode* p,DNode* s){\n    if(p == nullptr || s == nullptr) return false;\n    s->next = p->next;\n    if(p->next != NULL) s = p->next->prior;  //注意 p 可能没有后继节点\n    s->prior = p;\n    p->next =s;\n    return true;\n}\n//删除p节点的后继节点\nbool DeleteDNode(DNode *p){\n    if(p == NULL) return false;\n    DNode *s = p->next;\n    if(s == NULL) return false;  //p 有没有后继节点\n    p->next = s->next;\n    if(s->next != NULL) s->next->prior = p;  //看p节点的后继节点还有没有后继节点\n    free(s);  //释放节点空间\n    return true;\n}\n\n//销毁整个链表\nbool DestoryDlist(DLinkList &L){\n    while(L->next != NULL){\n        DeleteDNode(L);\n    }\n    free(L);  //释放头节点\n    L == NULL;  //头指针指向NULL\n}"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0010",
+      "subject": "数据结构",
+      "number": 10,
+      "code": "10",
+      "title": "循环单链表",
+      "normTitle": "循环单链表",
+      "searchText": "循环单链表\n循环单链表\n10\n10_循环单链表.cpp\n#include<stdio.h>\n#include<stdlib.h>\ntypedef int elemtype;\ntypedef struct lnode{\n    elemtype data;\n    struct lnode * next;\n}lnode,*linklist;\n\n//初始化一个单链表\nbool initlist(linklist &l){\n    l = (lnode *)malloc(sizeof(lnode));\n    if(l == null) return false;\n    l->next = l;\n    return true;\n}\n\n//判断循环单链表是不是空\nbool empty(linklist l){\n    if(l->next == l) return true;\n    return false;\n}\n\n//判断该节点是不是列表的最后一个节点 \nbool istail(linklist l,lnode *p){\n    if(p->next == l) return true;\n    return false;\n}\n\n//循环双链表大同小异 再次不再进行展开",
+      "files": [
+        {
+          "path": "数据结构/10_循环单链表.cpp",
+          "name": "10_循环单链表.cpp",
+          "ext": ".cpp",
+          "size": 621,
+          "content": "#include<stdio.h>\n#include<stdlib.h>\ntypedef int Elemtype;\ntypedef struct LNode{\n    Elemtype data;\n    struct LNode * next;\n}LNode,*LinkList;\n\n//初始化一个单链表\nbool InitList(LinkList &L){\n    L = (LNode *)malloc(sizeof(LNode));\n    if(L == NULL) return false;\n    L->next = L;\n    return true;\n}\n\n//判断循环单链表是不是空\nbool Empty(LinkList L){\n    if(L->next == L) return true;\n    return false;\n}\n\n//判断该节点是不是列表的最后一个节点 \nbool isTail(LinkList L,LNode *p){\n    if(p->next == L) return true;\n    return false;\n}\n\n//循环双链表大同小异 再次不再进行展开"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0011",
+      "subject": "数据结构",
+      "number": 11,
+      "code": "11",
+      "title": "静态链表",
+      "normTitle": "静态链表",
+      "searchText": "静态链表\n静态链表\n11\n11_静态链表.cpp\n#include <stdio.h>\n\n#define maxsize 10\n\ntypedef int elemtype;\n\ntypedef struct node {\n    elemtype data;\n    int next;\n} node;\n\ntypedef struct node slinklist[maxsize];  // 用slinklist定义一个maxsize长的node型数组\n",
+      "files": [
+        {
+          "path": "数据结构/11_静态链表.cpp",
+          "name": "11_静态链表.cpp",
+          "ext": ".cpp",
+          "size": 222,
+          "content": "#include <stdio.h>\n\n#define MaxSize 10\n\ntypedef int ElemType;\n\ntypedef struct Node {\n    ElemType data;\n    int next;\n} Node;\n\ntypedef struct Node SLinkList[MaxSize];  // 用SLinkList定义一个MaxSize长的Node型数组\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0012",
+      "subject": "数据结构",
+      "number": 12,
+      "code": "12",
+      "title": "顺序表和链表的对比",
+      "normTitle": "顺序表和链表的对比",
+      "searchText": "顺序表和链表的对比\n顺序表和链表的对比\n12\n12_顺序表和链表的对比.md\n## 逻辑结构\n 都是线性表 都属于线性结构\n## 物理结构\n 顺序表：\n    优点：支持随机存取 存储密度高\n    缺点：大片连续空间分配不方便 改变容量不方便\n 链表：\n    优点：离散的小空间分配方便，改变容量方便\n    缺点：不支持随机存取 存储密度低 \n## 数据的运算和基本操作\n创建：\n    顺序表：顺序表的创建需要预分配大片的连续的存储空间 若分配空间过小 那么之后不方便再进行扩展容量 若分配空间过大 那么会浪费内存空间\n    链表：链表的创建只用声明一个头节点（也可以只分配一个头指针 方便以后的拓展）\n\n销毁：\n    顺序表：\n        静态：只需要给length改成0 由系统自动进行回收\n        动态：需要手动一个一个free掉 因为存在于堆区 系统不会自动销毁\n    链表： 需要一个一个自己手动free掉\n\n插入/删除\n    顺序表：插入和删除都需要将后续元素都后移或前移 平均时间复杂度和最坏时间复杂度是o(n) 时间主要作用于 移动元素上 \n    链表：只需要修改指针即可 平均时间复杂度和最坏时间复杂度也是o(n) 时间主要作用在 查找元素上\n      若顺序表中的数据元素很大那么移动的代价会很高 那么相比之下 链表的时间代价会更低\n\n查找：\n    按位查找：\n        顺序表：支持随机存取 所以时间复杂度是o(1)\n        链表：只能一个一个的查找 时间复杂度是o(n)\n    按值查找；\n        若链表有序：\n            顺序表：可以通过算法简化查找 例如折半算法\n            链表：只能一个一个的查找 时间复杂度是o(n)\n        链表无序：\n            顺序表 和 链表一样 只能一个一个的查找 时间复杂度都是 o(n)\n## 使用中如何进行选择\n    表长不固定 需要经常的增删 用链表\n    表长可预估 查询 搜索操作多 用顺序表",
+      "files": [
+        {
+          "path": "数据结构/12_顺序表和链表的对比.md",
+          "name": "12_顺序表和链表的对比.md",
+          "ext": ".md",
+          "size": 1991,
+          "content": "## 逻辑结构\n 都是线性表 都属于线性结构\n## 物理结构\n 顺序表：\n    优点：支持随机存取 存储密度高\n    缺点：大片连续空间分配不方便 改变容量不方便\n 链表：\n    优点：离散的小空间分配方便，改变容量方便\n    缺点：不支持随机存取 存储密度低 \n## 数据的运算和基本操作\n创建：\n    顺序表：顺序表的创建需要预分配大片的连续的存储空间 若分配空间过小 那么之后不方便再进行扩展容量 若分配空间过大 那么会浪费内存空间\n    链表：链表的创建只用声明一个头节点（也可以只分配一个头指针 方便以后的拓展）\n\n销毁：\n    顺序表：\n        静态：只需要给length改成0 由系统自动进行回收\n        动态：需要手动一个一个free掉 因为存在于堆区 系统不会自动销毁\n    链表： 需要一个一个自己手动free掉\n\n插入/删除\n    顺序表：插入和删除都需要将后续元素都后移或前移 平均时间复杂度和最坏时间复杂度是O(n) 时间主要作用于 移动元素上 \n    链表：只需要修改指针即可 平均时间复杂度和最坏时间复杂度也是O(n) 时间主要作用在 查找元素上\n      若顺序表中的数据元素很大那么移动的代价会很高 那么相比之下 链表的时间代价会更低\n\n查找：\n    按位查找：\n        顺序表：支持随机存取 所以时间复杂度是O(1)\n        链表：只能一个一个的查找 时间复杂度是O(n)\n    按值查找；\n        若链表有序：\n            顺序表：可以通过算法简化查找 例如折半算法\n            链表：只能一个一个的查找 时间复杂度是O(n)\n        链表无序：\n            顺序表 和 链表一样 只能一个一个的查找 时间复杂度都是 O(n)\n## 使用中如何进行选择\n    表长不固定 需要经常的增删 用链表\n    表长可预估 查询 搜索操作多 用顺序表"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0013",
+      "subject": "数据结构",
+      "number": 13,
+      "code": "13",
+      "title": "顺序栈",
+      "normTitle": "顺序栈",
+      "searchText": "顺序栈\n顺序栈\n13\n13_顺序栈.cpp\n#include<stdio.h>\n#define maxsize 10\ntypedef int elemtype;\ntypedef struct {\n    elemtype data[maxsize];  //静态数组存放栈中元素\n    int top;    //栈顶指针\n} sqstack;\n\n//栈的初始化\nvoid initstack(sqstack &s){\n    s.top = -1;    //初始化栈顶指针\n}\n\n//判断栈空\nbool empty(sqstack s){\n    if(s.top == -1) return true;\n    else return false;\n}\n\n//进栈操作\nbool push(sqstack &s,elemtype x){\n    if(s.top == maxsize -1) return false; //判断是否已经栈满\n    s.top = s.top + 1;   //指针先加一\n    s.data[s.top] = x;   //新元素入栈   // 可以写成 s.data[++s.top] = x\n    return true;\n}\n\n//出栈操作\nbool pop(sqstack &s,elemtype &x){\n    if(s.top == -1) return false;   //判断是否是栈空\n    x = s.data[s.top];\n    s.top = s.top - 1;   //也可以写成x = s.data[s.top--];\n    return true;\n}\n\n//读取栈顶元素的操作\nbool gettop(sqstack s,elemtype &e){\n    if(s.top == -1) return false;\n    e = s.data[s.top];\n    return true;\n}",
+      "files": [
+        {
+          "path": "数据结构/13_顺序栈.cpp",
+          "name": "13_顺序栈.cpp",
+          "ext": ".cpp",
+          "size": 988,
+          "content": "#include<stdio.h>\n#define MaxSize 10\ntypedef int ElemType;\ntypedef struct {\n    ElemType data[MaxSize];  //静态数组存放栈中元素\n    int top;    //栈顶指针\n} SqStack;\n\n//栈的初始化\nvoid InitStack(SqStack &S){\n    S.top = -1;    //初始化栈顶指针\n}\n\n//判断栈空\nbool Empty(SqStack S){\n    if(S.top == -1) return true;\n    else return false;\n}\n\n//进栈操作\nbool Push(SqStack &S,ElemType x){\n    if(S.top == MaxSize -1) return false; //判断是否已经栈满\n    S.top = S.top + 1;   //指针先加一\n    S.data[S.top] = x;   //新元素入栈   // 可以写成 S.data[++S.top] = x\n    return true;\n}\n\n//出栈操作\nbool Pop(SqStack &S,ElemType &x){\n    if(S.top == -1) return false;   //判断是否是栈空\n    x = S.data[S.top];\n    S.top = S.top - 1;   //也可以写成x = S.data[S.top--];\n    return true;\n}\n\n//读取栈顶元素的操作\nbool GetTop(SqStack S,ElemType &e){\n    if(S.top == -1) return false;\n    e = S.data[S.top];\n    return true;\n}"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0014",
+      "subject": "数据结构",
+      "number": 14,
+      "code": "14",
+      "title": "共享栈",
+      "normTitle": "共享栈",
+      "searchText": "共享栈\n共享栈\n14\n14_共享栈.cpp\n#include<stdio.h>\n#define maxsize 10\ntypedef int elemtype;\ntypedef struct {\n    elemtype data[maxsize];\n    int top0;   //0号栈的栈顶指针\n    int top1;   //一号栈的栈顶指针\n}shstack;\n\n//初始化共享栈\nvoid initshstack(shstack &s){\n    s.top0 = -1;        //初始化栈顶指针\n    s.top1 = maxsize;\n}\n\n//判断栈是不是满了\nbool full(shstack s){\n    if(s.top0+1 == s.top1) return true;\n    else return false; \n}",
+      "files": [
+        {
+          "path": "数据结构/14_共享栈.cpp",
+          "name": "14_共享栈.cpp",
+          "ext": ".cpp",
+          "size": 437,
+          "content": "#include<stdio.h>\n#define MaxSize 10\ntypedef int ElemType;\ntypedef struct {\n    ElemType data[MaxSize];\n    int top0;   //0号栈的栈顶指针\n    int top1;   //一号栈的栈顶指针\n}ShStack;\n\n//初始化共享栈\nvoid InitShStack(ShStack &S){\n    S.top0 = -1;        //初始化栈顶指针\n    S.top1 = MaxSize;\n}\n\n//判断栈是不是满了\nbool FULL(ShStack S){\n    if(S.top0+1 == S.top1) return true;\n    else return false; \n}"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0015",
+      "subject": "数据结构",
+      "number": 15,
+      "code": "15",
+      "title": "链栈",
+      "normTitle": "链栈",
+      "searchText": "链栈\n链栈\n15\n15_链栈.cpp\n#include<stdio.h>\n#include<stdlib.h>\n\ntypedef int elemtype;\ntypedef struct linknode{\n    elemtype data;    //数据域\n    struct linknode *next;    //指针域\n}listack;\n\n//初始化栈（s作为不存放元素的头结点）\nvoid initstack(listack &s){\n    s.next = nullptr;\n}\n\n//判断栈空\nbool empty(listack s){\n    return s.next == nullptr;\n}\n\n//判断栈满（链栈没有固定容量，此处检查当前是否还能分配结点）\nbool full(){\n    linknode *p = (linknode*)malloc(sizeof(linknode));\n    if(p == nullptr) return true;\n    free(p);\n    return false;\n}\n\n//进栈：新结点插入头结点之后\nbool push(listack &s,elemtype x){\n    linknode *p = (linknode*)malloc(sizeof(linknode));\n    if(p == nullptr) return false;\n    p->data = x;\n    p->next = s.next;\n    s.next = p;\n    return true;\n}\n\n//出栈：删除栈顶结点\nbool pop(listack &s,elemtype &x){\n    if(empty(s)) return false;\n    linknode *p = s.next;\n    x = p->data;\n    s.next = p->next;\n    free(p);\n    return true;\n}\n\n//读取栈顶元素\nbool gettop(listack s,elemtype &x){\n    if(empty(s)) return false;\n    x = s.next->data;\n    return true;\n}\n\n//按位置读取元素，位置从栈顶开始，栈顶为第1个\nbool getelem(listack s,int position,elemtype &x){\n    if(position < 1) return false;\n    linknode *p = s.next;\n    for(int i = 1; i < position && p != nullptr; i++){\n        p = p->next;\n    }\n    if(p == nullptr) return false;\n    x = p->data;\n    return true;\n}\n\n//按位置修改元素，位置从栈顶开始，栈顶为第1个\nbool modify(listack &s,int position,elemtype x){\n    if(position < 1) return false;\n    linknode *p = s.next;\n    for(int i = 1; i < position && p != nullptr; i++){\n        p = p->next;\n    }\n    if(p == nullptr) return false;\n    p->data = x;\n    return true;\n}\n\n//销毁栈中的所有结点\nvoid destroystack(listack &s){\n    linknode *p = s.next;\n    while(p != nullptr){\n        linknode *q = p;\n        p = p->next;\n        free(q);\n    }\n    s.next = nullptr;\n}\n",
+      "files": [
+        {
+          "path": "数据结构/15_链栈.cpp",
+          "name": "15_链栈.cpp",
+          "ext": ".cpp",
+          "size": 2009,
+          "content": "#include<stdio.h>\n#include<stdlib.h>\n\ntypedef int ElemType;\ntypedef struct LinkNode{\n    ElemType data;    //数据域\n    struct LinkNode *next;    //指针域\n}LiStack;\n\n//初始化栈（S作为不存放元素的头结点）\nvoid InitStack(LiStack &S){\n    S.next = nullptr;\n}\n\n//判断栈空\nbool Empty(LiStack S){\n    return S.next == nullptr;\n}\n\n//判断栈满（链栈没有固定容量，此处检查当前是否还能分配结点）\nbool Full(){\n    LinkNode *p = (LinkNode*)malloc(sizeof(LinkNode));\n    if(p == nullptr) return true;\n    free(p);\n    return false;\n}\n\n//进栈：新结点插入头结点之后\nbool Push(LiStack &S,ElemType x){\n    LinkNode *p = (LinkNode*)malloc(sizeof(LinkNode));\n    if(p == nullptr) return false;\n    p->data = x;\n    p->next = S.next;\n    S.next = p;\n    return true;\n}\n\n//出栈：删除栈顶结点\nbool Pop(LiStack &S,ElemType &x){\n    if(Empty(S)) return false;\n    LinkNode *p = S.next;\n    x = p->data;\n    S.next = p->next;\n    free(p);\n    return true;\n}\n\n//读取栈顶元素\nbool GetTop(LiStack S,ElemType &x){\n    if(Empty(S)) return false;\n    x = S.next->data;\n    return true;\n}\n\n//按位置读取元素，位置从栈顶开始，栈顶为第1个\nbool GetElem(LiStack S,int position,ElemType &x){\n    if(position < 1) return false;\n    LinkNode *p = S.next;\n    for(int i = 1; i < position && p != nullptr; i++){\n        p = p->next;\n    }\n    if(p == nullptr) return false;\n    x = p->data;\n    return true;\n}\n\n//按位置修改元素，位置从栈顶开始，栈顶为第1个\nbool Modify(LiStack &S,int position,ElemType x){\n    if(position < 1) return false;\n    LinkNode *p = S.next;\n    for(int i = 1; i < position && p != nullptr; i++){\n        p = p->next;\n    }\n    if(p == nullptr) return false;\n    p->data = x;\n    return true;\n}\n\n//销毁栈中的所有结点\nvoid DestroyStack(LiStack &S){\n    LinkNode *p = S.next;\n    while(p != nullptr){\n        LinkNode *q = p;\n        p = p->next;\n        free(q);\n    }\n    S.next = nullptr;\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0016",
+      "subject": "数据结构",
+      "number": 16,
+      "code": "16",
+      "title": "队列的顺序实现",
+      "normTitle": "队列的顺序实现",
+      "searchText": "队列的顺序实现\n队列的顺序实现\n16\n16_队列的顺序实现.cpp\n#include<stdio.h>\n#define maxsize 10\ntypedef int elemtype;\n//队列的静态定义\ntypedef struct {\n    elemtype data[maxsize];  //队列的数据域\n    int front,rear;   //队头指针和队尾指针\n}sqqueue;\n\n//队列的初始化\nvoid initqueue(sqqueue &s){\n    //初始化时，把队头队尾的指针都指向0\n    s.front = s.rear=0;\n}\n\n//队列的判空操作\nbool empty(sqqueue s){\n    if(s.front == s.rear) return true;\n    else return false;\n}\n\n//队列的判满\nbool full(sqqueue s){\n    //因为判空操作就是他们两个相等 避免重复 所以需要 舍弃一个存储单元 也就是浪费了一个存储单元\n    //所以虽然定义上 队列已经满了 但是实际上 队列其实还有一个存储单元是空闲的\n    if(s.rear +1 == s.front) return true;\n    else return false;\n}\n\n//队列的入队\nbool enqueue(sqqueue &s,elemtype e){\n    if(full(s)){\n        return false;\n    }\n    s.data[s.rear] = e;\n    s.rear = (s.rear + 1)%maxsize;  //用膜运算讲将存储空间逻辑上变成了环状\n    return true;\n}\n\n//队列的出队\nbool dequeue(sqqueue &s,elemtype &e){\n    if(empty(s)){\n        return false;\n    }\n    e = s.data[s.front];\n    s.front = (s.front - 1)%maxsize;//队头指针后移\n    return true;\n}\n\n//队列的取元素操作\nbool gethead(sqqueue s,elemtype &e){\n    if(empty(s)){\n        return false;\n    }\n    e = s.data[s.front];\n    return true;\n}\n\n//拒绝牺牲那一个存储空间的方法：\n    //1，查找队列中元素的个数 更改判满条件 用返回的元素e和maxsize比较\n    int size(sqqueue s){\n        int e;\n        e = (s.front + maxsize - s.rear)%maxsize;\n        return e;\n    }\n\n    //2，在初始化定义队列的时候 在最后加入一个int变量 size \n    //当有元素进入的时候size++ 当有元素出队的时候 size--\n    //再用size和maxsize比较\n\n    //3，在初始化定义列队的时候，在最后加入一个int变量type\n    //当上一次进行的操作是1的时候代表有元素进入\n    //当上一次进行的操作是0的时候代表有元素被删除\n    //只有有元素进入的时候 列队才可能满\n    //只有有元素出队的时候 列队才可能空\n",
+      "files": [
+        {
+          "path": "数据结构/16_队列的顺序实现.cpp",
+          "name": "16_队列的顺序实现.cpp",
+          "ext": ".cpp",
+          "size": 2191,
+          "content": "#include<stdio.h>\n#define MaxSize 10\ntypedef int ElemType;\n//队列的静态定义\ntypedef struct {\n    ElemType data[MaxSize];  //队列的数据域\n    int front,rear;   //队头指针和队尾指针\n}SqQueue;\n\n//队列的初始化\nvoid InitQueue(SqQueue &S){\n    //初始化时，把队头队尾的指针都指向0\n    S.front = S.rear=0;\n}\n\n//队列的判空操作\nbool Empty(SqQueue S){\n    if(S.front == S.rear) return true;\n    else return false;\n}\n\n//队列的判满\nbool Full(SqQueue S){\n    //因为判空操作就是他们两个相等 避免重复 所以需要 舍弃一个存储单元 也就是浪费了一个存储单元\n    //所以虽然定义上 队列已经满了 但是实际上 队列其实还有一个存储单元是空闲的\n    if(S.rear +1 == S.front) return true;\n    else return false;\n}\n\n//队列的入队\nbool EnQueue(SqQueue &S,ElemType e){\n    if(Full(S)){\n        return false;\n    }\n    S.data[S.rear] = e;\n    S.rear = (S.rear + 1)%MaxSize;  //用膜运算讲将存储空间逻辑上变成了环状\n    return true;\n}\n\n//队列的出队\nbool DeQueue(SqQueue &S,ElemType &e){\n    if(Empty(S)){\n        return false;\n    }\n    e = S.data[S.front];\n    S.front = (S.front - 1)%MaxSize;//队头指针后移\n    return true;\n}\n\n//队列的取元素操作\nbool GetHead(SqQueue S,ElemType &e){\n    if(Empty(S)){\n        return false;\n    }\n    e = S.data[S.front];\n    return true;\n}\n\n//拒绝牺牲那一个存储空间的方法：\n    //1，查找队列中元素的个数 更改判满条件 用返回的元素e和MaxSize比较\n    int Size(SqQueue S){\n        int e;\n        e = (S.front + MaxSize - S.rear)%MaxSize;\n        return e;\n    }\n\n    //2，在初始化定义队列的时候 在最后加入一个int变量 size \n    //当有元素进入的时候size++ 当有元素出队的时候 size--\n    //再用size和MaxSize比较\n\n    //3，在初始化定义列队的时候，在最后加入一个int变量type\n    //当上一次进行的操作是1的时候代表有元素进入\n    //当上一次进行的操作是0的时候代表有元素被删除\n    //只有有元素进入的时候 列队才可能满\n    //只有有元素出队的时候 列队才可能空\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0017",
+      "subject": "数据结构",
+      "number": 17,
+      "code": "17",
+      "title": "链队列",
+      "normTitle": "链队列",
+      "searchText": "链队列\n链队列\n17\n17_链队列.cpp\n#include<stdio.h>\n#include<stdlib.h>\ntypedef int elemtype;\n//链队列的定义\ntypedef struct linknode {\n    elemtype data; //数据域\n    struct linknode *next; //\n}linknode;\ntypedef struct {\n    linknode *front,*rear;\n}linkqueue;\n\n//链队列的初始化\nbool initqueue(linkqueue &q){\n    //初始时，头指针和尾指针都是指向头节点的\n    q.front = q.rear = (linknode *)malloc(sizeof(linknode));\n    if(q.front == null) return false;\n    q.front->next = null;\n    return true;\n}\n\n//链队列的初始化 不带头节点版本\nvoid initqueue_nohead(linkqueue &q){\n    q.front = q.rear = null;\n}\n\n//链队列的判空\nbool empty(linkqueue q){\n    if(q.front == q.rear) \n        return true;\n    else\n        return false;\n}\n\n//链队列的判空 不带头节点的版本\nbool empty_nohead(linkqueue q){\n    return (q.front == null);\n}\n\n//链队列的入队，带头节点版本\nbool enqueue(linkqueue &q,elemtype e){\n    linknode *s = (linknode*)malloc(sizeof(linknode));\n    if(s == null)\n        return false;\n    s->data = e;\n    s->next = null;\n    q.rear->next = s;\n    q.rear = s;\n    return true;\n}\n\n//链队列的入队，不带头节点的版本\nbool enqueue_nohead(linkqueue &q,elemtype e){\n    linknode *s = (linknode *)malloc(sizeof(linknode));\n    if(s == null) return false;\n    s->data = e;\n    s->next = null;\n    if(q.front == null){  //在空队列中插入第一个节点\n        q.front = s;\n        q.rear = s;\n        return true;\n    }\n    else {\n        q.rear->next = s;\n        q.rear = s;\n        return true;\n    }  \n}\n\n//链队列的出队，带头节点的版本\nbool dequeue(linkqueue &q,elemtype &e){\n    if(q.front == q.rear) return false;\n    linknode *s = q.front->next;\n    e = s->data;\n    q.front->next = s->next;\n    if(s == q.rear){    //如果这个节点是这个队列的最后一个节点 需要特殊处理\n        q.front = q.rear;\n    }\n    free(s);\n    return true;\n}\n\n//链队列的出队，不带头节点的版本\nbool dequeue_nohead(linkqueue &q,elemtype &e){\n    if(q.front == null) return false;\n    linknode *s = q.front;\n    e = s->data;\n    q.front = s->next;\n    if(q.rear == s){\n        q.rear = null;\n        q.front = null;\n    }\n    free(s);\n    return true;\n}",
+      "files": [
+        {
+          "path": "数据结构/17_链队列.cpp",
+          "name": "17_链队列.cpp",
+          "ext": ".cpp",
+          "size": 2238,
+          "content": "#include<stdio.h>\n#include<stdlib.h>\ntypedef int ElemType;\n//链队列的定义\ntypedef struct LinkNode {\n    ElemType data; //数据域\n    struct LinkNode *next; //\n}LinkNode;\ntypedef struct {\n    LinkNode *front,*rear;\n}LinkQueue;\n\n//链队列的初始化\nbool InitQueue(LinkQueue &Q){\n    //初始时，头指针和尾指针都是指向头节点的\n    Q.front = Q.rear = (LinkNode *)malloc(sizeof(LinkNode));\n    if(Q.front == NULL) return false;\n    Q.front->next = NULL;\n    return true;\n}\n\n//链队列的初始化 不带头节点版本\nvoid InitQueue_NoHead(LinkQueue &Q){\n    Q.front = Q.rear = NULL;\n}\n\n//链队列的判空\nbool Empty(LinkQueue Q){\n    if(Q.front == Q.rear) \n        return true;\n    else\n        return false;\n}\n\n//链队列的判空 不带头节点的版本\nbool Empty_NoHead(LinkQueue Q){\n    return (Q.front == NULL);\n}\n\n//链队列的入队，带头节点版本\nbool EnQueue(LinkQueue &Q,ElemType e){\n    LinkNode *s = (LinkNode*)malloc(sizeof(LinkNode));\n    if(s == NULL)\n        return false;\n    s->data = e;\n    s->next = NULL;\n    Q.rear->next = s;\n    Q.rear = s;\n    return true;\n}\n\n//链队列的入队，不带头节点的版本\nbool EnQueue_NoHead(LinkQueue &Q,ElemType e){\n    LinkNode *s = (LinkNode *)malloc(sizeof(LinkNode));\n    if(s == NULL) return false;\n    s->data = e;\n    s->next = NULL;\n    if(Q.front == NULL){  //在空队列中插入第一个节点\n        Q.front = s;\n        Q.rear = s;\n        return true;\n    }\n    else {\n        Q.rear->next = s;\n        Q.rear = s;\n        return true;\n    }  \n}\n\n//链队列的出队，带头节点的版本\nbool DeQueue(LinkQueue &Q,ElemType &e){\n    if(Q.front == Q.rear) return false;\n    LinkNode *s = Q.front->next;\n    e = s->data;\n    Q.front->next = s->next;\n    if(s == Q.rear){    //如果这个节点是这个队列的最后一个节点 需要特殊处理\n        Q.front = Q.rear;\n    }\n    free(s);\n    return true;\n}\n\n//链队列的出队，不带头节点的版本\nbool DeQueue_NoHead(LinkQueue &Q,ElemType &e){\n    if(Q.front == NULL) return false;\n    LinkNode *s = Q.front;\n    e = s->data;\n    Q.front = s->next;\n    if(Q.rear == s){\n        Q.rear = NULL;\n        Q.front = NULL;\n    }\n    free(s);\n    return true;\n}"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0018",
+      "subject": "数据结构",
+      "number": 18,
+      "code": "18",
+      "title": "双端队列",
+      "normTitle": "双端队列",
+      "searchText": "双端队列\n双端队列\n18\n18_双端队列.md\n双端队列是可以从两端插入和两端删除的线性表\n\n双端队列还可以分成 输入受限的双端队列 和 输出受限的双端队列\n\n主要考察的是 判断输出队列的合法性\n\n**栈中合法的队列，在双端队列中同样的合法**",
+      "files": [
+        {
+          "path": "数据结构/18_双端队列.md",
+          "name": "18_双端队列.md",
+          "ext": ".md",
+          "size": 269,
+          "content": "双端队列是可以从两端插入和两端删除的线性表\n\n双端队列还可以分成 输入受限的双端队列 和 输出受限的双端队列\n\n主要考察的是 判断输出队列的合法性\n\n**栈中合法的队列，在双端队列中同样的合法**"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0019",
+      "subject": "数据结构",
+      "number": 19,
+      "code": "19",
+      "title": "栈的括号匹配",
+      "normTitle": "栈的括号匹配",
+      "searchText": "栈的括号匹配\n栈的括号匹配\n19\n19_栈的括号匹配.cpp\n#include<stdio.h>\n#define maxsize 10\n\ntypedef struct \n{\n    char data[maxsize];\n    int top;\n}sqstack;\n\nvoid initstack(sqstack &s);\n\nbool stackempty(sqstack s);\n\nbool push(sqstack &s,char x);\n\nbool pop(sqstack &s,char x);\n\n//最后出现的左括号优先被右括号匹配 符合栈的结构\nbool bracaketcheck(char str[],int length){\n    sqstack s;\n    initstack(s);  //初始化一个栈\n    for(int i = 0;i < length;i++){\n        if(str[i] == '(' || str[i] == '{' || str[i] == '['){ //判断是不是入栈操作\n            push(s,str[i]); \n        } else {\n            if(stackempty(s)){  //判断栈是不是空的\n                return false;\n            }\n            char topelem;\n            pop(s,topelem);  //进行出栈操作\n            if(str[i] == '(' && topelem != ')')\n                return false;\n            if(str[i] == '{' && topelem != '}')\n                return false;\n            if(str[i] == '[' && topelem != ']')\n                return false;\n        }\n    }\n    return stackempty(s);  //检索完成之后 栈空表示任务完成\n}",
+      "files": [
+        {
+          "path": "数据结构/19_栈的括号匹配.cpp",
+          "name": "19_栈的括号匹配.cpp",
+          "ext": ".cpp",
+          "size": 1066,
+          "content": "#include<stdio.h>\n#define MaxSize 10\n\ntypedef struct \n{\n    char data[MaxSize];\n    int top;\n}SqStack;\n\nvoid InitStack(SqStack &S);\n\nbool StackEmpty(SqStack S);\n\nbool Push(SqStack &S,char x);\n\nbool Pop(SqStack &S,char x);\n\n//最后出现的左括号优先被右括号匹配 符合栈的结构\nbool bracaketcheck(char str[],int length){\n    SqStack S;\n    InitStack(S);  //初始化一个栈\n    for(int i = 0;i < length;i++){\n        if(str[i] == '(' || str[i] == '{' || str[i] == '['){ //判断是不是入栈操作\n            Push(S,str[i]); \n        } else {\n            if(StackEmpty(S)){  //判断栈是不是空的\n                return false;\n            }\n            char topElem;\n            Pop(S,topElem);  //进行出栈操作\n            if(str[i] == '(' && topElem != ')')\n                return false;\n            if(str[i] == '{' && topElem != '}')\n                return false;\n            if(str[i] == '[' && topElem != ']')\n                return false;\n        }\n    }\n    return StackEmpty(S);  //检索完成之后 栈空表示任务完成\n}"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0020",
+      "subject": "数据结构",
+      "number": 20,
+      "code": "20",
+      "title": "算数表达式",
+      "normTitle": "算数表达式",
+      "searchText": "算数表达式\n算数表达式\n20\n20_算数表达式.md\n算数表达式有三种：\n    中缀表达式 a + b\n    前缀表达式 = 波兰表达式  + a b \n    后缀表达式 = 逆波兰表达式 a b +\n算数表达式有三部分组成：操作数，运算符，界限符\n 操作数的左右不可以搞错 不论是不是减法或除法\n\n中缀表达式转换成后缀表达式的手算方法：\n1，先确定中缀表达式的运算顺序\n2，选择下一个运算符 永（左操作数 又操作数 运算符）的方式组合成一个全新的操作数\n3，如果还有运算没有处理 那么就继续运行2\n    中缀表达式转换成后缀表达式遵循的是 *左* 优先原则：也就是能左边的先算就先算左边的 不要freestyle 可以保证结果是唯一的\n    这里先弹出来的是 __右操作数__\n\n后缀表达式的计算：\n    从做到右进行扫描，利用左优先原则 遇到一个运算符 就往左找离那个运算符最近的两个操作数进行运算 合体成为一个操作数\n\n中缀表达式转换成前缀表达式的手算方法：\n1，先确定中缀表达式的运算顺序\n2，选择下一个运算符 永（运算符 左操作数 又操作数）的方式组合成一个全新的操作数\n3，如果还有运算没有处理 那么就继续运行2\n    中缀表达式转换成前缀表达式遵循的是 *右* 优先原则：也就是能左边的先算就先算右边的 不要freestyle 可以保证结果是唯一的 这里先弹出来的是 __左操作数__ \n",
+      "files": [
+        {
+          "path": "数据结构/20_算数表达式.md",
+          "name": "20_算数表达式.md",
+          "ext": ".md",
+          "size": 1468,
+          "content": "算数表达式有三种：\n    中缀表达式 a + b\n    前缀表达式 = 波兰表达式  + a b \n    后缀表达式 = 逆波兰表达式 a b +\n算数表达式有三部分组成：操作数，运算符，界限符\n 操作数的左右不可以搞错 不论是不是减法或除法\n\n中缀表达式转换成后缀表达式的手算方法：\n1，先确定中缀表达式的运算顺序\n2，选择下一个运算符 永（左操作数 又操作数 运算符）的方式组合成一个全新的操作数\n3，如果还有运算没有处理 那么就继续运行2\n    中缀表达式转换成后缀表达式遵循的是 *左* 优先原则：也就是能左边的先算就先算左边的 不要freeStyle 可以保证结果是唯一的\n    这里先弹出来的是 __右操作数__\n\n后缀表达式的计算：\n    从做到右进行扫描，利用左优先原则 遇到一个运算符 就往左找离那个运算符最近的两个操作数进行运算 合体成为一个操作数\n\n中缀表达式转换成前缀表达式的手算方法：\n1，先确定中缀表达式的运算顺序\n2，选择下一个运算符 永（运算符 左操作数 又操作数）的方式组合成一个全新的操作数\n3，如果还有运算没有处理 那么就继续运行2\n    中缀表达式转换成前缀表达式遵循的是 *右* 优先原则：也就是能左边的先算就先算右边的 不要freeStyle 可以保证结果是唯一的 这里先弹出来的是 __左操作数__ \n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0021",
+      "subject": "数据结构",
+      "number": 21,
+      "code": "21",
+      "title": "算数表达式栈的应用",
+      "normTitle": "算数表达式栈的应用",
+      "searchText": "算数表达式栈的应用\n算数表达式栈的应用\n21\n21_算数表达式栈的应用.md\n/*\n用栈实现中缀表达式变成后缀表达式\n初始化一个栈 用于保存还不能确定运算顺序的运算符\n从左到右开始处理 可能遇到三种情况\n    1，遇到操作数，直接加入后缀表达式\n    2，遇到界限赋也就是括号，遇到‘（’直接入栈，遇到‘）’ 则依次弹出栈内运算符并爱如后缀表达式 直到弹出‘（’为止，注意‘（’不加入后缀表达式\n    3，遇到运算符，依次弹出栈中优先级高于自己和等于自己的所有的运算符 并加入后缀表达式，若碰到‘（’或者栈空则停止，之后再把当前运算符入栈\n按照上述方法处理完所有的字符后，将栈中剩余运算符依次弹出，并加入后缀表达式\n*/\n\n/*\n用栈计算中缀表达式：\n\n初始化两个栈，操作数栈和运算符栈\n若扫描到操作数 就压入操作数栈\n若扫描到运算符，就按照“中缀转后缀”的方式 压入操作符栈（期间也会弹出运算符，弹出一个运算符就需要弹出两个操作数栈中的栈顶元素并执行相应的运算，运算结果再压回操作数栈）\n*/",
+      "files": [
+        {
+          "path": "数据结构/21_算数表达式栈的应用.md",
+          "name": "21_算数表达式栈的应用.md",
+          "ext": ".md",
+          "size": 1144,
+          "content": "/*\n用栈实现中缀表达式变成后缀表达式\n初始化一个栈 用于保存还不能确定运算顺序的运算符\n从左到右开始处理 可能遇到三种情况\n    1，遇到操作数，直接加入后缀表达式\n    2，遇到界限赋也就是括号，遇到‘（’直接入栈，遇到‘）’ 则依次弹出栈内运算符并爱如后缀表达式 直到弹出‘（’为止，注意‘（’不加入后缀表达式\n    3，遇到运算符，依次弹出栈中优先级高于自己和等于自己的所有的运算符 并加入后缀表达式，若碰到‘（’或者栈空则停止，之后再把当前运算符入栈\n按照上述方法处理完所有的字符后，将栈中剩余运算符依次弹出，并加入后缀表达式\n*/\n\n/*\n用栈计算中缀表达式：\n\n初始化两个栈，操作数栈和运算符栈\n若扫描到操作数 就压入操作数栈\n若扫描到运算符，就按照“中缀转后缀”的方式 压入操作符栈（期间也会弹出运算符，弹出一个运算符就需要弹出两个操作数栈中的栈顶元素并执行相应的运算，运算结果再压回操作数栈）\n*/"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0022",
+      "subject": "数据结构",
+      "number": 22,
+      "code": "22",
+      "title": "栈在函数调用中的应用",
+      "normTitle": "栈在函数调用中的应用",
+      "searchText": "栈在函数调用中的应用\n栈在函数调用中的应用\n22\n22_栈在函数调用中的应用.md\n#### 函数调用的特点： 最后被调用的函数最先返回 lifo\n\n### 在函数调用的时候 需要一个栈存储以下元素\n- 1 调用返回地址\n- 2 实参\n- 3 局部变量\n\n## 递归调用时，函数调用栈被称为“递归工作栈“\n- 每进入一层递归就将递归函数所需信息压入栈顶\n- 每退出一层递归 就将栈顶元素弹出相应信息\n\n",
+      "files": [
+        {
+          "path": "数据结构/22_栈在函数调用中的应用.md",
+          "name": "22_栈在函数调用中的应用.md",
+          "ext": ".md",
+          "size": 386,
+          "content": "#### 函数调用的特点： 最后被调用的函数最先返回 LIFO\n\n### 在函数调用的时候 需要一个栈存储以下元素\n- 1 调用返回地址\n- 2 实参\n- 3 局部变量\n\n## 递归调用时，函数调用栈被称为“递归工作栈“\n- 每进入一层递归就将递归函数所需信息压入栈顶\n- 每退出一层递归 就将栈顶元素弹出相应信息\n\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0023",
+      "subject": "数据结构",
+      "number": 23,
+      "code": "23",
+      "title": "队列的应用",
+      "normTitle": "队列的应用",
+      "searchText": "队列的应用\n队列的应用\n23\n23_队列的应用.md\n队列的应用：\n- 在树中的 层次遍历\n- 图的 广度优先遍历\n\n- 在操作系统中 被用于 “先来先服务“ 操作\n",
+      "files": [
+        {
+          "path": "数据结构/23_队列的应用.md",
+          "name": "23_队列的应用.md",
+          "ext": ".md",
+          "size": 139,
+          "content": "队列的应用：\n- 在树中的 层次遍历\n- 图的 广度优先遍历\n\n- 在操作系统中 被用于 “先来先服务“ 操作\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0024",
+      "subject": "数据结构",
+      "number": 24,
+      "code": "24",
+      "title": "特殊矩阵的内存压缩",
+      "normTitle": "特殊矩阵的内存压缩",
+      "searchText": "特殊矩阵的内存压缩\n特殊矩阵的内存压缩\n24\n24_特殊矩阵的内存压缩.md\n**要注意是数组下标还是第几个元素**\n\n对称矩阵的 压缩存储：\n    对称矩阵当中 aij = aji\n    所以我们可以只存储主对角线和上三角区域 或 主对角线和下三角区域（默认 i >= j）\n        面对最后的一个元素是 ann 一共有 n(n+1)/2 项\n        那么 如果按照行优先原则 aij就是数组中的第 i(i-1)/2 + j 个元素 __如果数组下标是从0开始 那么需要-1__ //先算出来前面的 i-1 行 因为第 i 行还没有满 等差数列求和公式 = (项数)*（首项+尾项）/2 那么也就是 (i-1)((i-1)+1)/2 也就是 i(i-1)/2 + j\n\n        那么 按照列优先原则 aij 也是一样\n        如果想访问上三角区的aij 可以利用 aij = aji 来让他变成下三角矩阵\n\n三角矩阵的 存储压缩：\n    三角矩阵分为上三角矩阵和下三角矩阵\n        上三角矩阵就是 除了上三角区和主对角线之外 其余的都是相同的\n        下三角矩阵是 除了下三角区和主对角线之外 其余的是相同的\n        压缩方法：以下三角矩阵为例 按照行优先存储 给下三角区和主对角线的元素存储在一维数组当中 然后在最后一个位置存储异常数据 也就是上三角区的那个常量\n        占用的空间就是 n(n+1)/2 +1 \n        访问正常的元素的时候 元素的位置和对称矩阵的是一样的 i(i-1)/2 + j 那么他的下标就是 i(i-1)/2 + j -1 \n        如果想访问那个特殊的元素 那么就访问第n(n+1)/2 +1 个元素 那么他的下标也就是 n(n+1)/2\n\n三对角矩阵的 存储压缩\n    三对角矩阵就是在主对角线和其上下两侧的两个对角线有值 其他的数字都是0 所以除了第一行和最后一行有两个元素以外，每一行都有三个元素 所以它转换成一维数组的长度是 3n-2\n    也就是当|i-j|>1 的时候 aij = 0\n    那么当想在行优先存储的情况下 在一维数组中寻找aij的位置的话：\n        前 i-1行 一共有 3(i-1)-1 = 3i-4 个元素 -1是因为第一行只有2个元素\n        第 i 行有 j-(i-1)+1 个元素 i-1是因为 三对角矩阵 第 i 行的第一个元素是i-1 后面的加一是要算上 j 自己\n        加在一起就是 2i+j-2 个元素 那么他的索引下标就是 2i+j-3(如果下标是从0开始的)\n    判断第 k+1 个元素在第几行 第几列\n        3(i-1)-1< k+1 < 3i-1\n        i >= (k+2)/3\n        i = 「(k+2)/3」     k在 (k+2)/3 行（向上取整）\n\n非0矩阵的 压缩存储\n非0矩阵：非0元素 远远小于 矩阵元素 的个数\n    plana 定义一个 struct 里面有他的行和列 还有数值 共三个元素 \n        缺点：没有办法随机存取\n    planb  十字链表法 在 plana 的基础上 定义两个指针 一个是左指针 一个是右指针",
+      "files": [
+        {
+          "path": "数据结构/24_特殊矩阵的内存压缩.md",
+          "name": "24_特殊矩阵的内存压缩.md",
+          "ext": ".md",
+          "size": 2807,
+          "content": "**要注意是数组下标还是第几个元素**\n\n对称矩阵的 压缩存储：\n    对称矩阵当中 aij = aji\n    所以我们可以只存储主对角线和上三角区域 或 主对角线和下三角区域（默认 i >= j）\n        面对最后的一个元素是 ann 一共有 n(n+1)/2 项\n        那么 如果按照行优先原则 aij就是数组中的第 i(i-1)/2 + j 个元素 __如果数组下标是从0开始 那么需要-1__ //先算出来前面的 i-1 行 因为第 i 行还没有满 等差数列求和公式 = (项数)*（首项+尾项）/2 那么也就是 (i-1)((i-1)+1)/2 也就是 i(i-1)/2 + j\n\n        那么 按照列优先原则 aij 也是一样\n        如果想访问上三角区的aij 可以利用 aij = aji 来让他变成下三角矩阵\n\n三角矩阵的 存储压缩：\n    三角矩阵分为上三角矩阵和下三角矩阵\n        上三角矩阵就是 除了上三角区和主对角线之外 其余的都是相同的\n        下三角矩阵是 除了下三角区和主对角线之外 其余的是相同的\n        压缩方法：以下三角矩阵为例 按照行优先存储 给下三角区和主对角线的元素存储在一维数组当中 然后在最后一个位置存储异常数据 也就是上三角区的那个常量\n        占用的空间就是 n(n+1)/2 +1 \n        访问正常的元素的时候 元素的位置和对称矩阵的是一样的 i(i-1)/2 + j 那么他的下标就是 i(i-1)/2 + j -1 \n        如果想访问那个特殊的元素 那么就访问第n(n+1)/2 +1 个元素 那么他的下标也就是 n(n+1)/2\n\n三对角矩阵的 存储压缩\n    三对角矩阵就是在主对角线和其上下两侧的两个对角线有值 其他的数字都是0 所以除了第一行和最后一行有两个元素以外，每一行都有三个元素 所以它转换成一维数组的长度是 3n-2\n    也就是当|i-j|>1 的时候 aij = 0\n    那么当想在行优先存储的情况下 在一维数组中寻找aij的位置的话：\n        前 i-1行 一共有 3(i-1)-1 = 3i-4 个元素 -1是因为第一行只有2个元素\n        第 i 行有 j-(i-1)+1 个元素 i-1是因为 三对角矩阵 第 i 行的第一个元素是i-1 后面的加一是要算上 j 自己\n        加在一起就是 2i+j-2 个元素 那么他的索引下标就是 2i+j-3(如果下标是从0开始的)\n    判断第 k+1 个元素在第几行 第几列\n        3(i-1)-1< k+1 < 3i-1\n        i >= (k+2)/3\n        i = 「(k+2)/3」     k在 (k+2)/3 行（向上取整）\n\n非0矩阵的 压缩存储\n非0矩阵：非0元素 远远小于 矩阵元素 的个数\n    planA 定义一个 struct 里面有他的行和列 还有数值 共三个元素 \n        缺点：没有办法随机存取\n    planB  十字链表法 在 planA 的基础上 定义两个指针 一个是左指针 一个是右指针"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0025",
+      "subject": "数据结构",
+      "number": 25,
+      "code": "25",
+      "title": "串的定义和基本操作",
+      "normTitle": "串的定义和基本操作",
+      "searchText": "串的定义和基本操作\n串的定义和基本操作\n25\n25_串的定义和基本操作.cpp\n/*\n串，即字符串，是由0个后者是多个字符组成的有限序列 0个的时候叫做空串\n子串；是串中任意个连续的字符组成的子序列 任意的 所以也可以等于0\n字符在主串当中的位置：字符在串中的序号\n子串在主串中的位置：子串的第一个字符在主串当中的位置\n串是一种特殊的线性表，数据元素之间呈现线性关系\n串的对象限定一般是字符集（中文字符，英文字符，数字字符，标点字符等）\n串的基本操作一般是增删改查等，通常以子串作为操作对象\n*/\n\n//串的基本操作\n/*\nstrassign(&t,chars): 赋值操作。把串t赋值为chars。\nstrcopy(&t,s): 复制操作。由串s复制得到串t。\nstrempty(s): 判空操作。若s为空串，则返回true，否则返回false。\nstrlength(s): 求串长。返回串s的元素个数。\nclearstring(&s): 清空操作。将s清为空串。\ndestroystring(&s): 销毁串。将串s销毁（回收存储空间）。\nconcat(&t,s1,s2): 串联接。用t返回由s1和s2联接而成的新串\nsubstring(&sub,s,pos,len): 求子串。用sub返回串s的第pos个字符起长度为len的子串。\nindex(s,t): 定位操作。若主串s中存在与串t值相同的子串，则返回它在主串s中第一次出现的位置；否则函数值为0。\nstrcompare(s,t): 比较操作。若s>t，则返回值>0；若s=t，则返回值=0；若s<t，则返回值<0。\n*/\n\n//关于两个字符串进行的比较 从第一个开始进行比较先出现更大的字符的就更大 \n// 长串的前缀与短串相同时，长串更大 \n// 只有两个完全相同时，才相等\n\n// 采用不同的字符进行编码那么占用的空间也不同 考研中默认的一个字符占用的空间是1b\n",
+      "files": [
+        {
+          "path": "数据结构/25_串的定义和基本操作.cpp",
+          "name": "25_串的定义和基本操作.cpp",
+          "ext": ".cpp",
+          "size": 1751,
+          "content": "/*\n串，即字符串，是由0个后者是多个字符组成的有限序列 0个的时候叫做空串\n子串；是串中任意个连续的字符组成的子序列 任意的 所以也可以等于0\n字符在主串当中的位置：字符在串中的序号\n子串在主串中的位置：子串的第一个字符在主串当中的位置\n串是一种特殊的线性表，数据元素之间呈现线性关系\n串的对象限定一般是字符集（中文字符，英文字符，数字字符，标点字符等）\n串的基本操作一般是增删改查等，通常以子串作为操作对象\n*/\n\n//串的基本操作\n/*\nStrAssign(&T,chars): 赋值操作。把串T赋值为chars。\nStrCopy(&T,S): 复制操作。由串S复制得到串T。\nStrEmpty(S): 判空操作。若S为空串，则返回TRUE，否则返回FALSE。\nStrLength(S): 求串长。返回串S的元素个数。\nClearString(&S): 清空操作。将S清为空串。\nDestroyString(&S): 销毁串。将串S销毁（回收存储空间）。\nConcat(&T,S1,S2): 串联接。用T返回由S1和S2联接而成的新串\nSubString(&Sub,S,pos,len): 求子串。用Sub返回串S的第pos个字符起长度为len的子串。\nIndex(S,T): 定位操作。若主串S中存在与串T值相同的子串，则返回它在主串S中第一次出现的位置；否则函数值为0。\nStrCompare(S,T): 比较操作。若S>T，则返回值>0；若S=T，则返回值=0；若S<T，则返回值<0。\n*/\n\n//关于两个字符串进行的比较 从第一个开始进行比较先出现更大的字符的就更大 \n// 长串的前缀与短串相同时，长串更大 \n// 只有两个完全相同时，才相等\n\n// 采用不同的字符进行编码那么占用的空间也不同 考研中默认的一个字符占用的空间是1B\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0026",
+      "subject": "数据结构",
+      "number": 26,
+      "code": "26",
+      "title": "串的存储结构",
+      "normTitle": "串的存储结构",
+      "searchText": "串的存储结构\n串的存储结构\n26\n26_串的存储结构.cpp\n#include<stdio.h>\n#include<stdlib.h>\n#define maxsize 255\n//静态存储\ntypedef struct {\n    char ch[maxsize]; //每个分量存储一个字符\n    int length; //串的实际长度\n}sstring;\n\n//动态存储\ntypedef struct {\n    char *ch;  //按照串的长度来分配存储区，ch 指向的是串的基地址\n    int length;  //串的长度\n}hsting;\n\n/*\n在串的顺序存储中 有三种方案 其中写的是方案1 单独设置一个变量是 length 来进行记录当前的长度\n\n方案2 是把 ch[0] 当做成为 length 优点是字符的位序和数组下标相同 缺点是一个字节是一个比特位是八个字节 那么它最大的值就是255 不可以超过255\n\n方案3 是把字符串结束的最后加了一个判断字符 \\0 （ascii码的值也是0）每次想要知道现在有几个元素的话就需要从头开始遍历 如果要经常访问现在有多少个元素那么这个方案是不可取的\n\n方案4（最优） 给ch[0]废弃不用 然后在末尾添加一个 length 变量来记录现在串的长度\n*/\n\n// 静态串的求子串操作\nbool substring(sstring &sub, sstring s, int pos,int len){\n    // 子串是否越界\n    if(pos+len > s.length) return false;\n    for(int i = pos; i<pos + len;i++)\n        sub.ch[i-pos] = s.ch[i];\n    sub.length = len;\n}\n\n// 两个字符串的比较\nint strcompare(sstring s, sstring t){\n    for(int i =1;i<s.length && i<t.length;i++){\n        if(s.ch[i] != t.ch[i])\n            return s.ch[i] - t.ch[i];\n    }\n    return s.length - t.length;\n}\n\n// 子串的定位操作\nint index(sstring s,sstring t){\n    int i =1, n = s.length, m = t.length;\n    sstring sub;  //用于暂存子串\n    while(i < n-m +1){\n        substring(sub,s,i,m);\n        if(strcompare(sub,t) != 0) ++i;\n        else return i;  //返回子串在主串中的位置\n    }\n    return 0;  //s和t不想等\n}\n\nint main(){\n    hsting s;\n    s.ch = (char *)malloc(maxsize * sizeof(char));\n    //malloc 申请的被存放在堆区 所以用完需要手动 malloc 回收 系统不会自动进行回收\n    //静态存储是由系统进行自动回收的\n    s.length = 0;\n}\n\ntypedef struct stringnode{\n    char ch; //每个节点一个字符  //1b\n    struct stringnode * next;  //4b\n    // 存储密度低 用了5个字节 存储了1个字节的元素 \n    // 可以让 char ch; 变成 char ch[4]等来让一个节点存储多个字符使得存储密度升高\n}stringnode, * string;\n\n\n",
+      "files": [
+        {
+          "path": "数据结构/26_串的存储结构.cpp",
+          "name": "26_串的存储结构.cpp",
+          "ext": ".cpp",
+          "size": 2420,
+          "content": "#include<stdio.h>\n#include<stdlib.h>\n#define MaxSize 255\n//静态存储\ntypedef struct {\n    char ch[MaxSize]; //每个分量存储一个字符\n    int length; //串的实际长度\n}SString;\n\n//动态存储\ntypedef struct {\n    char *ch;  //按照串的长度来分配存储区，ch 指向的是串的基地址\n    int length;  //串的长度\n}HSting;\n\n/*\n在串的顺序存储中 有三种方案 其中写的是方案1 单独设置一个变量是 length 来进行记录当前的长度\n\n方案2 是把 ch[0] 当做成为 length 优点是字符的位序和数组下标相同 缺点是一个字节是一个比特位是八个字节 那么它最大的值就是255 不可以超过255\n\n方案3 是把字符串结束的最后加了一个判断字符 \\0 （ASCII码的值也是0）每次想要知道现在有几个元素的话就需要从头开始遍历 如果要经常访问现在有多少个元素那么这个方案是不可取的\n\n方案4（最优） 给ch[0]废弃不用 然后在末尾添加一个 length 变量来记录现在串的长度\n*/\n\n// 静态串的求子串操作\nbool SubString(SString &Sub, SString S, int pos,int len){\n    // 子串是否越界\n    if(pos+len > S.length) return false;\n    for(int i = pos; i<pos + len;i++)\n        Sub.ch[i-pos] = S.ch[i];\n    Sub.length = len;\n}\n\n// 两个字符串的比较\nint StrCompare(SString S, SString T){\n    for(int i =1;i<S.length && i<T.length;i++){\n        if(S.ch[i] != T.ch[i])\n            return S.ch[i] - T.ch[i];\n    }\n    return S.length - T.length;\n}\n\n// 子串的定位操作\nint Index(SString S,SString T){\n    int i =1, n = S.length, m = T.length;\n    SString Sub;  //用于暂存子串\n    while(i < n-m +1){\n        SubString(Sub,S,i,m);\n        if(StrCompare(Sub,T) != 0) ++i;\n        else return i;  //返回子串在主串中的位置\n    }\n    return 0;  //S和T不想等\n}\n\nint main(){\n    HSting S;\n    S.ch = (char *)malloc(MaxSize * sizeof(char));\n    //malloc 申请的被存放在堆区 所以用完需要手动 malloc 回收 系统不会自动进行回收\n    //静态存储是由系统进行自动回收的\n    S.length = 0;\n}\n\ntypedef struct StringNode{\n    char ch; //每个节点一个字符  //1B\n    struct StringNode * next;  //4B\n    // 存储密度低 用了5个字节 存储了1个字节的元素 \n    // 可以让 char ch; 变成 char ch[4]等来让一个节点存储多个字符使得存储密度升高\n}StringNode, * String;\n\n\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0027",
+      "subject": "数据结构",
+      "number": 27,
+      "code": "27",
+      "title": "字符串的模式匹配",
+      "normTitle": "字符串的模式匹配",
+      "searchText": "字符串的模式匹配\n字符串的模式匹配\n27\n27_字符串的模式匹配.md\n- 被查询的文章叫做主串\n- 查询的内容叫做模式串\n### 字符串的模式匹配：在主串中找到与模式串相同的子串，并返回其所在位置\n**模式串不等同于子串**\n    - 子串是主串的一部分，一定存在\n    - 模式串不一定会在主串当中找的到\n__字符串的模式匹配分为两部分__\n#### 朴素模式匹配算法 \n    实现思想就是暴力解法\n        主串长度为 n 模式串长度为 m\n        将主串中所有长度为 m 的子串与模式串进行对比，一直到找到一个完全匹配的子串或所有的子串都不匹配为止\n    主串长度为n模式串长度为m 只会有 n- m+1 个子串\n        int index(sstring s,sstring t){\n            int i=1,j=1;\n            while(i <= s.length && j <= t.length){\n                if(s.ch[i] = t.ch[i]){\n                    ++i; ++j; 继续比较后继字符\n                } else{\n                    i = i-j+2\n                    j=1\n                }\n            }\n            if(j>t.length)\n            return i-t.length;\n            else\n                return 0;\n        }\n    最坏时间复杂度是o(mn)\n#### kmp算法\n",
+      "files": [
+        {
+          "path": "数据结构/27_字符串的模式匹配.md",
+          "name": "27_字符串的模式匹配.md",
+          "ext": ".md",
+          "size": 1163,
+          "content": "- 被查询的文章叫做主串\n- 查询的内容叫做模式串\n### 字符串的模式匹配：在主串中找到与模式串相同的子串，并返回其所在位置\n**模式串不等同于子串**\n    - 子串是主串的一部分，一定存在\n    - 模式串不一定会在主串当中找的到\n__字符串的模式匹配分为两部分__\n#### 朴素模式匹配算法 \n    实现思想就是暴力解法\n        主串长度为 n 模式串长度为 m\n        将主串中所有长度为 m 的子串与模式串进行对比，一直到找到一个完全匹配的子串或所有的子串都不匹配为止\n    主串长度为n模式串长度为m 只会有 n- m+1 个子串\n        int Index(SString S,SString T){\n            int i=1,j=1;\n            while(i <= S.length && j <= T.length){\n                if(S.ch[i] = T.ch[i]){\n                    ++i; ++j; 继续比较后继字符\n                } else{\n                    i = i-j+2\n                    j=1\n                }\n            }\n            if(j>T.length)\n            return i-T.length;\n            else\n                return 0;\n        }\n    最坏时间复杂度是O(mn)\n#### KMP算法\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0028",
+      "subject": "数据结构",
+      "number": 28,
+      "code": "28",
+      "title": "KMP算法",
+      "normTitle": "kmp算法",
+      "searchText": "kmp算法\nkmp算法\n28\n28kmp算法.md\nkmp 算法 利用模式串本身的规律 来将匹配算法进行优化\n 对于模式串t = 'abaabc' 当第六个元素匹配失败时，可令主串 i 不变，模式串指针 j=3\n那么对于不同的模式串 我们就会创建出来不同的 next 数组\n    对于所有的模式串 第一个字符不匹配的时候  都把 next 写成 0：next[1] = 0然后主串指针和模式串指针都同时加一\n    对于所有的模式串 当第二个字符不匹配的时候 都把 next 写成 1：next[2] = 1 然后\n\n    写 next 的方法：\n        在不匹配的位置前边 画一条美丽的分界线 模式串一步一步的退后（向右移）直到分界线前方可以完全“对的上”，或者模式串完全跨过分界线为止 这个时候 模式串的指针指向哪里，那么 next 数组的值就是谁（就指向哪里）\n    \n    对 next 数组的优化： 有些指向 x 的 next 数组 可以看一下 元素失配的元素和 x 是否相等 如果相等 那么就说明，x 也肯定会失配 那么就可以直接指向 x 的值\n    所以我们先求出 next 数组之后可以对他进行优化\n    {\n         nextval[1] = 0;\n        for(int j = 2;j<= t.length;j++){\n            if(t.ch(next(j)) == t.ch(j)){\n                nextval[j] = nectval[next[j]]\n            }else{\n                nextval[j] = next[j]\n            }\n        }\n    }\n    \n",
+      "files": [
+        {
+          "path": "数据结构/28KMP算法.md",
+          "name": "28KMP算法.md",
+          "ext": ".md",
+          "size": 1383,
+          "content": "KMP 算法 利用模式串本身的规律 来将匹配算法进行优化\n 对于模式串T = 'abaabc' 当第六个元素匹配失败时，可令主串 i 不变，模式串指针 j=3\n那么对于不同的模式串 我们就会创建出来不同的 next 数组\n    对于所有的模式串 第一个字符不匹配的时候  都把 next 写成 0：next[1] = 0然后主串指针和模式串指针都同时加一\n    对于所有的模式串 当第二个字符不匹配的时候 都把 next 写成 1：next[2] = 1 然后\n\n    写 next 的方法：\n        在不匹配的位置前边 画一条美丽的分界线 模式串一步一步的退后（向右移）直到分界线前方可以完全“对的上”，或者模式串完全跨过分界线为止 这个时候 模式串的指针指向哪里，那么 next 数组的值就是谁（就指向哪里）\n    \n    对 next 数组的优化： 有些指向 x 的 next 数组 可以看一下 元素失配的元素和 x 是否相等 如果相等 那么就说明，x 也肯定会失配 那么就可以直接指向 x 的值\n    所以我们先求出 next 数组之后可以对他进行优化\n    {\n         nextval[1] = 0;\n        for(int j = 2;j<= T.length;j++){\n            if(T.ch(next(j)) == T.ch(j)){\n                nextval[j] = nectval[next[j]]\n            }else{\n                nextval[j] = next[j]\n            }\n        }\n    }\n    \n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0029",
+      "subject": "数据结构",
+      "number": 29,
+      "code": "29",
+      "title": "树的基本概念",
+      "normTitle": "树的基本概念",
+      "searchText": "树的基本概念\n树的基本概念\n29\n29 树的基本概念.md\n对树的定义：\n    树是n（n≥0）个结点的有限集合，n=0时，称为空树，这是一种特殊情况。在任意一棵非空树中应满足：\n    1）有且仅有一个特定的称为根的结点。\n    2）当n＞1时，其余结点可分为m（m＞0）个互不相交（每个节点都只有一个前驱）的有限集合t₁，t₂，…，tₘ，其中每个集合本身又是一棵树，并且称为根结点的子树。\n    树是一种递归定义的数据结构\n        空树：节点为 0 的树\n        非空树：\n            有且仅有一个根节点\n            没有后继结点的节点被称为 叶子节点（或是终端节点）\n            有后继结点的节点成为 分支节点 （也叫非终端节点）\n            除了根节点外，所有的节点都有且仅有一个前驱\n            每个节点可以有0个或者多个后继结点\n\n    常见用语：祖先节点 子孙节点 双亲节点 孩子节点 兄弟节点 堂兄弟节点（常被用于表示他们两个在同一层）\n\n    两个节点之间的路径 只能从上到下（如果说是兄弟节点或者是那种堂兄弟节点 凡是需要向上走的 都被认为是没有路径）\n    路径长度：经过了几条边\n\n    树的层次（深度）：从上往下数\n    \n    节点的高度：从下往上数\n\n    树的高度（深度）：总共有多少层\n\n**节点的度 ：有几个 孩子/分支**\n**树的度：各个节点的度，取最大值**\n\n有序树：在逻辑上看树中的节点**从左至右**是有**次序**的，不能互换\n无序树：在逻辑上看树中的节点从左至右是无次序的，可以互换\n\n**森林**是m颗树互不相交的集合 当m=0的时候就是空森林",
+      "files": [
+        {
+          "path": "数据结构/29 树的基本概念.md",
+          "name": "29 树的基本概念.md",
+          "ext": ".md",
+          "size": 1736,
+          "content": "对树的定义：\n    树是n（n≥0）个结点的有限集合，n=0时，称为空树，这是一种特殊情况。在任意一棵非空树中应满足：\n    1）有且仅有一个特定的称为根的结点。\n    2）当n＞1时，其余结点可分为m（m＞0）个互不相交（每个节点都只有一个前驱）的有限集合T₁，T₂，…，Tₘ，其中每个集合本身又是一棵树，并且称为根结点的子树。\n    树是一种递归定义的数据结构\n        空树：节点为 0 的树\n        非空树：\n            有且仅有一个根节点\n            没有后继结点的节点被称为 叶子节点（或是终端节点）\n            有后继结点的节点成为 分支节点 （也叫非终端节点）\n            除了根节点外，所有的节点都有且仅有一个前驱\n            每个节点可以有0个或者多个后继结点\n\n    常见用语：祖先节点 子孙节点 双亲节点 孩子节点 兄弟节点 堂兄弟节点（常被用于表示他们两个在同一层）\n\n    两个节点之间的路径 只能从上到下（如果说是兄弟节点或者是那种堂兄弟节点 凡是需要向上走的 都被认为是没有路径）\n    路径长度：经过了几条边\n\n    树的层次（深度）：从上往下数\n    \n    节点的高度：从下往上数\n\n    树的高度（深度）：总共有多少层\n\n**节点的度 ：有几个 孩子/分支**\n**树的度：各个节点的度，取最大值**\n\n有序树：在逻辑上看树中的节点**从左至右**是有**次序**的，不能互换\n无序树：在逻辑上看树中的节点从左至右是无次序的，可以互换\n\n**森林**是m颗树互不相交的集合 当m=0的时候就是空森林"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0030",
+      "subject": "数据结构",
+      "number": 30,
+      "code": "30",
+      "title": "树的常用性质",
+      "normTitle": "树的常用性质",
+      "searchText": "树的常用性质\n树的常用性质\n30\n30树的常用性质.md\n1节点树 = 总度树 +1 \n2 度为 m 的数和 m 叉树之间的区别\n    都是任意的节点的度都<= m(最多有 m 个孩子)\n    度为 m 的树至少有一个度=m       m 叉树允许所有的节点的度都小于m\n    度为 m 的树 一定是非空树 至少有 m+1 个节点    m 叉树可以是空树\n3 度为 m 的数和 m 叉树的第 i 层 最多有m的(i-1)次方个节点\n4 高度为h的m叉树最多有(m的h次方-1)/(m-1)个节点\n5 高度为 h 的m 叉树 至少有 h 个节点    高为h 度为 m 的树至少有h+m-1个\n6 具有 n 个结点的 m 叉树的最小高度为 ⌈logₘ(n(m−1)+1)⌉  //从 4 推出来的",
+      "files": [
+        {
+          "path": "数据结构/30树的常用性质.md",
+          "name": "30树的常用性质.md",
+          "ext": ".md",
+          "size": 646,
+          "content": "1节点树 = 总度树 +1 \n2 度为 m 的数和 m 叉树之间的区别\n    都是任意的节点的度都<= m(最多有 m 个孩子)\n    度为 m 的树至少有一个度=m       m 叉树允许所有的节点的度都小于m\n    度为 m 的树 一定是非空树 至少有 m+1 个节点    m 叉树可以是空树\n3 度为 m 的数和 m 叉树的第 i 层 最多有m的(i-1)次方个节点\n4 高度为h的m叉树最多有(m的h次方-1)/(m-1)个节点\n5 高度为 h 的m 叉树 至少有 h 个节点    高为h 度为 m 的树至少有h+m-1个\n6 具有 n 个结点的 m 叉树的最小高度为 ⌈logₘ(n(m−1)+1)⌉  //从 4 推出来的"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0031",
+      "subject": "数据结构",
+      "number": 31,
+      "code": "31",
+      "title": "二叉树的基本概念",
+      "normTitle": "二叉树的基本概念",
+      "searchText": "二叉树的基本概念\n二叉树的基本概念\n31\n31二叉树的基本概念.md\n二叉树是 n 个节点的有限集合：\n    或者是二叉空树 也就是n=0\n    后者由一个根节点或者和两个不互相交的被称为根的左子树和右子树组成，左子树和右子树又分别是一棵二叉树\n每个节点至多有两个子树 左右两个子树不能颠倒（二叉树是有序数）\n\n特殊的二叉树：\n    1，满二叉树：高度为 h 的二叉树 节点的数量是 2的h次方 -1\n        特点：\n            只有最后一排是叶子节点\n            不存在度为1的节点\n            按照层序从1开始编号 那么节点为i的左孩子为2i 右孩子是2i+1 父节点(如果有的话)是[i/2]\n    2，完全二叉树：如果进行编号，那么可以和完全二叉树一一对应 就叫做 完全二叉树 //缺少的节点就直接跳u过 满二叉树一定是完全二叉树 但是完全二叉树不一定是满二叉树\n        特点：\n            叶子节点只存在于最后的两层\n            最多只能有一个度为1的节点\n            按照层序从1开始编号 那么节点为i的左孩子为2i 右孩子是2i+1 父节点(如果有的话)是[i/2]\n            当一个完全二叉树当中有n个节点 那么 i<[n/2]它就是分支节点  i>[n/2]它就是叶子节点   [n/2]注意是向下取整\n            如果有一个节点 它只有一个孩子 那么它一定是左孩子 而不是右孩子\n    3 二叉排序树\n        特点：\n            左子树上所有的节点的关键字 一定比根节点的少\n            右子树上的所有的节点的关键字 一定比根节点的多\n            左子树和右子树又是一个二叉排序树\n    4 平衡二叉树：任意的一个节点的左子树和右子树的高度差不超过1\n        如果一棵树是平衡二叉树 那么这个二叉树的搜索效率会很高",
+      "files": [
+        {
+          "path": "数据结构/31二叉树的基本概念.md",
+          "name": "31二叉树的基本概念.md",
+          "ext": ".md",
+          "size": 1834,
+          "content": "二叉树是 n 个节点的有限集合：\n    或者是二叉空树 也就是n=0\n    后者由一个根节点或者和两个不互相交的被称为根的左子树和右子树组成，左子树和右子树又分别是一棵二叉树\n每个节点至多有两个子树 左右两个子树不能颠倒（二叉树是有序数）\n\n特殊的二叉树：\n    1，满二叉树：高度为 h 的二叉树 节点的数量是 2的h次方 -1\n        特点：\n            只有最后一排是叶子节点\n            不存在度为1的节点\n            按照层序从1开始编号 那么节点为i的左孩子为2i 右孩子是2i+1 父节点(如果有的话)是[i/2]\n    2，完全二叉树：如果进行编号，那么可以和完全二叉树一一对应 就叫做 完全二叉树 //缺少的节点就直接跳u过 满二叉树一定是完全二叉树 但是完全二叉树不一定是满二叉树\n        特点：\n            叶子节点只存在于最后的两层\n            最多只能有一个度为1的节点\n            按照层序从1开始编号 那么节点为i的左孩子为2i 右孩子是2i+1 父节点(如果有的话)是[i/2]\n            当一个完全二叉树当中有n个节点 那么 i<[n/2]它就是分支节点  i>[n/2]它就是叶子节点   [n/2]注意是向下取整\n            如果有一个节点 它只有一个孩子 那么它一定是左孩子 而不是右孩子\n    3 二叉排序树\n        特点：\n            左子树上所有的节点的关键字 一定比根节点的少\n            右子树上的所有的节点的关键字 一定比根节点的多\n            左子树和右子树又是一个二叉排序树\n    4 平衡二叉树：任意的一个节点的左子树和右子树的高度差不超过1\n        如果一棵树是平衡二叉树 那么这个二叉树的搜索效率会很高"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0032",
+      "subject": "数据结构",
+      "number": 32,
+      "code": "32",
+      "title": "二叉树的性质",
+      "normTitle": "二叉树的性质",
+      "searchText": "二叉树的性质\n二叉树的性质\n32\n32二叉树的性质.md\n    1二叉树中 叶子节点的个数 = 度为2的节点的个数 + 1\n    2具有 n 个（n > 0）结点的完全二叉树的高度 h 为 ⌈log₂(n + 1)⌉ 或 ⌊log₂n⌋ + 1 其中 ⌈⌉ 表示向上取整、⌊⌋ 表示向下取整\n    3对于完全二叉树 只要给足了一共有多少个节点 那么就可以直到 度为1 2 3的个数分别是多少\n        若完全二叉树有 2k 个（偶数）个结点，则必有 n₁=1，n₀ = k，n₂ = k-1\n        若完全二叉树有 2k-1 个（奇数）个结点，则必有 n₁=0，n₀ = k，n₂ = k-1\n",
+      "files": [
+        {
+          "path": "数据结构/32二叉树的性质.md",
+          "name": "32二叉树的性质.md",
+          "ext": ".md",
+          "size": 575,
+          "content": "    1二叉树中 叶子节点的个数 = 度为2的节点的个数 + 1\n    2具有 n 个（n > 0）结点的完全二叉树的高度 h 为 ⌈log₂(n + 1)⌉ 或 ⌊log₂n⌋ + 1 其中 ⌈⌉ 表示向上取整、⌊⌋ 表示向下取整\n    3对于完全二叉树 只要给足了一共有多少个节点 那么就可以直到 度为1 2 3的个数分别是多少\n        若完全二叉树有 2k 个（偶数）个结点，则必有 n₁=1，n₀ = k，n₂ = k-1\n        若完全二叉树有 2k-1 个（奇数）个结点，则必有 n₁=0，n₀ = k，n₂ = k-1\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0033",
+      "subject": "数据结构",
+      "number": 33,
+      "code": "33",
+      "title": "二叉树的存储结构",
+      "normTitle": "二叉树的存储结构",
+      "searchText": "二叉树的存储结构\n二叉树的存储结构\n33\n33二叉树的存储结构.cpp\n#include<iostream>\n#define maxsize 100\nstruct elemtype{\n    int value;\n};\n//二叉树的顺序存储\nstruct treenode{\n    elemtype value;  //节点中的元素数据\n    bool isempty;  //节点是否为空\n};\n\nint main(){\n    treenode t[maxsize];\n    /*\n    定义一个长度是maxsize的数组t，\n    如果是完全二叉树：\n        按照从上到下，从左到右的顺序依次存储完全二叉树中的各个节点\n        这个符合之前说的 i的左孩子是2i等，文件在前面可以看\n    \n    如果不是完全二叉树：\n        想要运用完全二叉树的性质 那么就需要按照完全二叉树的方式存储（不是说修改空缺 而是修改编号 严格按照完全二叉树的变化要进行编写）\n        那么 如果想判断 它有没有左孩子或者还右孩子 那么就不能参考安全二叉树 只能用isempty这个函数来判断 它是不是存在\n    那么 普通的二叉树 参考完全二叉树的方法进行编写 就会浪费很多空间 最坏情况就是 高度为h且只有h个节点的单只树（所有节点只有右孩子）也需要2ʰ-1个存储单元\n    所以在实际的应用当中 就很少就用顺序存储的方式来存储二叉树    \n        */\n\n// ---------\n    // 定义一个空树\n    bitree root = null;\n\n    // 插入根节点\n    root = (bitree) malloc(sizeof(bitnode));\n    root->data = {1};\n    root->lchild = null;\n    root->rchild = null;\n\n\n    // 插入新节点\n    bitnode * p = (bitnode *)malloc(sizeof(bitnode));\n    p->data = {2};\n    p->lchild = null;\n    p->rchild = null;\n    root->lchild = p;\n}\n\n\n// 二叉树的链式存储\ntypedef struct bitnode{\n    elemtype data;  //数据域\n    struct bitnode *lchild,*rchild;  //左右孩子指针\n    // struct bitnode *parent; //如果这个新的项目 需要很频繁的去找父节点 那么就可以设计一个全新的指针 指向父节点 这个也叫做三叉链表\n    // 考研当中喜欢不带父节点的考法\n}bitnode,*bitree;\n\n// 二叉树的链式存储的初始化",
+      "files": [
+        {
+          "path": "数据结构/33二叉树的存储结构.cpp",
+          "name": "33二叉树的存储结构.cpp",
+          "ext": ".cpp",
+          "size": 2038,
+          "content": "#include<iostream>\n#define MaxSize 100\nstruct ElemType{\n    int value;\n};\n//二叉树的顺序存储\nstruct TreeNode{\n    ElemType value;  //节点中的元素数据\n    bool isEmpty;  //节点是否为空\n};\n\nint main(){\n    TreeNode t[MaxSize];\n    /*\n    定义一个长度是MaxSize的数组t，\n    如果是完全二叉树：\n        按照从上到下，从左到右的顺序依次存储完全二叉树中的各个节点\n        这个符合之前说的 i的左孩子是2i等，文件在前面可以看\n    \n    如果不是完全二叉树：\n        想要运用完全二叉树的性质 那么就需要按照完全二叉树的方式存储（不是说修改空缺 而是修改编号 严格按照完全二叉树的变化要进行编写）\n        那么 如果想判断 它有没有左孩子或者还右孩子 那么就不能参考安全二叉树 只能用isEmpty这个函数来判断 它是不是存在\n    那么 普通的二叉树 参考完全二叉树的方法进行编写 就会浪费很多空间 最坏情况就是 高度为h且只有h个节点的单只树（所有节点只有右孩子）也需要2ʰ-1个存储单元\n    所以在实际的应用当中 就很少就用顺序存储的方式来存储二叉树    \n        */\n\n// ---------\n    // 定义一个空树\n    BiTree root = NULL;\n\n    // 插入根节点\n    root = (BiTree) malloc(sizeof(BiTNode));\n    root->data = {1};\n    root->lchild = NULL;\n    root->rchild = NULL;\n\n\n    // 插入新节点\n    BiTNode * p = (BiTNode *)malloc(sizeof(BiTNode));\n    p->data = {2};\n    p->lchild = NULL;\n    p->rchild = NULL;\n    root->lchild = p;\n}\n\n\n// 二叉树的链式存储\ntypedef struct BiTNode{\n    ElemType data;  //数据域\n    struct BiTNode *lchild,*rchild;  //左右孩子指针\n    // struct BiTNode *parent; //如果这个新的项目 需要很频繁的去找父节点 那么就可以设计一个全新的指针 指向父节点 这个也叫做三叉链表\n    // 考研当中喜欢不带父节点的考法\n}BiTNode,*BiTree;\n\n// 二叉树的链式存储的初始化"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0034",
+      "subject": "数据结构",
+      "number": 34,
+      "code": "34",
+      "title": "二叉树的遍历",
+      "normTitle": "二叉树的遍历",
+      "searchText": "二叉树的遍历\n二叉树的遍历\n34\n34_二叉树的遍历.cpp\n// 二叉树的遍历分为 先序遍历（中左右） 中序遍历（左中右） 和后续遍历（左右中）\n// 遍历：按照某种顺序 给所有的节点全部访问一遍\n#include<iostream>\ntypedef int elemtype;\n\ntypedef struct bitnode{\n    elemtype data;  //数据域\n    struct bitnode *lchild,*rchild;  //左右孩子指针\n}bitnode,*bitree;\n\nbool visit(bitree n){\n    printf(\"%d\",n->data);\n}\n\n//前序遍历\nbool preorder(bitree n){\n    if(n != null){\n        visit(n);\n        preorder(n->lchild);\n        preorder(n->rchild);\n    }\n}\n// 中序遍历\nbool inorder(bitree n){\n    if(n != null){\n        preorder(n->lchild);\n        visit(n);\n        preorder(n->rchild);\n    }\n}\n// 后续遍历\nbool endorder(bitree n){\n    if(n != null){\n        preorder(n->lchild);\n        preorder(n->rchild);\n        visit(n);\n    }\n}\n\n// 求这个树的深度\nint treedepth(bitree n){\n    if(n==null){\n        return 0;\n    }else{\n        int l = treedepth(n->lchild);\n        int r = treedepth(n->rchild);\n        //树的深度max（左子树和右子树）+1\n        return l>r ? l+1 : r+1;\n    }\n}\nint main(){\n    bitree n;\n}",
+      "files": [
+        {
+          "path": "数据结构/34_二叉树的遍历.cpp",
+          "name": "34_二叉树的遍历.cpp",
+          "ext": ".cpp",
+          "size": 1134,
+          "content": "// 二叉树的遍历分为 先序遍历（中左右） 中序遍历（左中右） 和后续遍历（左右中）\n// 遍历：按照某种顺序 给所有的节点全部访问一遍\n#include<iostream>\ntypedef int ElemType;\n\ntypedef struct BiTNode{\n    ElemType data;  //数据域\n    struct BiTNode *lchild,*rchild;  //左右孩子指针\n}BiTNode,*BiTree;\n\nbool visit(BiTree N){\n    printf(\"%d\",N->data);\n}\n\n//前序遍历\nbool PreOrder(BiTree N){\n    if(N != NULL){\n        visit(N);\n        PreOrder(N->lchild);\n        PreOrder(N->rchild);\n    }\n}\n// 中序遍历\nbool InOrder(BiTree N){\n    if(N != NULL){\n        PreOrder(N->lchild);\n        visit(N);\n        PreOrder(N->rchild);\n    }\n}\n// 后续遍历\nbool EndOrder(BiTree N){\n    if(N != NULL){\n        PreOrder(N->lchild);\n        PreOrder(N->rchild);\n        visit(N);\n    }\n}\n\n// 求这个树的深度\nint treedepth(BiTree N){\n    if(N==NULL){\n        return 0;\n    }else{\n        int l = treedepth(N->lchild);\n        int r = treedepth(N->rchild);\n        //树的深度Max（左子树和右子树）+1\n        return l>r ? l+1 : r+1;\n    }\n}\nint main(){\n    BiTree N;\n}"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0035",
+      "subject": "数据结构",
+      "number": 35,
+      "code": "35",
+      "title": "树的层序遍历",
+      "normTitle": "树的层序遍历",
+      "searchText": "树的层序遍历\n树的层序遍历\n35\n35树的层序遍历.cpp\n/*\n    核心思想：利用一个队列来辅助进行完成\n    先给头节点入队 然后开始检验是否有左右孩子 如果有左右孩子 那么就直接进队然后出队\n    如果没有孩子那么就直接出队\n*/\n#include<iostream>\n#define maxsize 10\ntypedef bitnode elemtype;\n// 层序遍历\nvoid levelorder(bitree n){\n    linkqueue q;\n    initqueue(q);\n    bitree p;\n    enqueue(q,n);\n    while(empty(q) != true){\n        dequeue(q,p);\n        visit(p);\n        if(p->lchild != null)\n            enqueue(q,p->lchild);\n        if(p->rchild != null)\n            enqueue(q,p->rchild);\n    }\n}\n\nvoid visit(bitnode n){\n    printf(\"%s\",n.data);\n}\n\n// 1 定义一个链队\ntypedef struct linknode {\n    bitnode data; //数据域\n    struct linknode *next; //\n}linknode;\ntypedef struct {\n    linknode *front,*rear;\n}linkqueue;\n\n// 引入 入队和出队函数 以及 判空 初始化\nbool initqueue(linkqueue &q){\n    //初始时，头指针和尾指针都是指向头节点的\n    q.front = q.rear = (linknode *)malloc(sizeof(linknode));\n    if(q.front == null) return false;\n    q.front->next = null;\n    return true;\n}\n\nbool empty(linkqueue q){\n    if(q.front == q.rear) \n        return true;\n    else\n        return false;\n}\n\nbool enqueue(linkqueue &q, elemtype e){\n    linknode *s = (linknode*)malloc(sizeof(linknode));\n    if(s == null)\n        return false;\n    s->data = e;\n    s->next = null;\n    q.rear->next = s;\n    q.rear = s;\n    return true;\n}\n\nbool dequeue(linkqueue &q,elemtype &e){\n    if(q.front == q.rear) return false;\n    linknode *s = q.front->next;\n    e = s->data;\n    q.front->next = s->next;\n    if(s == q.rear){    //如果这个节点是这个队列的最后一个节点 需要特殊处理\n        q.front = q.rear;\n    }\n    free(s);\n    return true;\n}\n\n//定义一个 二叉树\ntypedef struct bitnode{\n    elemtype data;  //数据域\n    struct bitnode *lchild,*rchild;  //左右孩子指针\n}bitnode,*bitree;\n\n",
+      "files": [
+        {
+          "path": "数据结构/35树的层序遍历.cpp",
+          "name": "35树的层序遍历.cpp",
+          "ext": ".cpp",
+          "size": 1954,
+          "content": "/*\n    核心思想：利用一个队列来辅助进行完成\n    先给头节点入队 然后开始检验是否有左右孩子 如果有左右孩子 那么就直接进队然后出队\n    如果没有孩子那么就直接出队\n*/\n#include<iostream>\n#define MaxSize 10\ntypedef BiTNode ElemType;\n// 层序遍历\nvoid LevelOrder(BiTree N){\n    LinkQueue Q;\n    InitQueue(Q);\n    BiTree p;\n    EnQueue(Q,N);\n    while(Empty(Q) != true){\n        DeQueue(Q,p);\n        visit(p);\n        if(p->lchild != NULL)\n            EnQueue(Q,p->lchild);\n        if(p->rchild != NULL)\n            EnQueue(Q,p->rchild);\n    }\n}\n\nvoid visit(BiTNode N){\n    printf(\"%s\",N.data);\n}\n\n// 1 定义一个链队\ntypedef struct LinkNode {\n    BiTNode data; //数据域\n    struct LinkNode *next; //\n}LinkNode;\ntypedef struct {\n    LinkNode *front,*rear;\n}LinkQueue;\n\n// 引入 入队和出队函数 以及 判空 初始化\nbool InitQueue(LinkQueue &Q){\n    //初始时，头指针和尾指针都是指向头节点的\n    Q.front = Q.rear = (LinkNode *)malloc(sizeof(LinkNode));\n    if(Q.front == NULL) return false;\n    Q.front->next = NULL;\n    return true;\n}\n\nbool Empty(LinkQueue Q){\n    if(Q.front == Q.rear) \n        return true;\n    else\n        return false;\n}\n\nbool EnQueue(LinkQueue &Q, ElemType e){\n    LinkNode *s = (LinkNode*)malloc(sizeof(LinkNode));\n    if(s == NULL)\n        return false;\n    s->data = e;\n    s->next = NULL;\n    Q.rear->next = s;\n    Q.rear = s;\n    return true;\n}\n\nbool DeQueue(LinkQueue &Q,ElemType &e){\n    if(Q.front == Q.rear) return false;\n    LinkNode *s = Q.front->next;\n    e = s->data;\n    Q.front->next = s->next;\n    if(s == Q.rear){    //如果这个节点是这个队列的最后一个节点 需要特殊处理\n        Q.front = Q.rear;\n    }\n    free(s);\n    return true;\n}\n\n//定义一个 二叉树\ntypedef struct BiTNode{\n    ElemType data;  //数据域\n    struct BiTNode *lchild,*rchild;  //左右孩子指针\n}BiTNode,*BiTree;\n\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0036",
+      "subject": "数据结构",
+      "number": 36,
+      "code": "36",
+      "title": "通过遍历顺序构建二叉树",
+      "normTitle": "通过遍历顺序构建二叉树",
+      "searchText": "通过遍历顺序构建二叉树\n通过遍历顺序构建二叉树\n36\n36通过遍历顺序构建二叉树.md\n一个遍历队列 可能会同时对应不同的 二叉树 （不论是 前序中序还是后序 都是一样的）\n\n中序遍历加上 前序后序层序 当中的任意一种都可以确认一个二叉树\n",
+      "files": [
+        {
+          "path": "数据结构/36通过遍历顺序构建二叉树.md",
+          "name": "36通过遍历顺序构建二叉树.md",
+          "ext": ".md",
+          "size": 211,
+          "content": "一个遍历队列 可能会同时对应不同的 二叉树 （不论是 前序中序还是后序 都是一样的）\n\n中序遍历加上 前序后序层序 当中的任意一种都可以确认一个二叉树\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0037",
+      "subject": "数据结构",
+      "number": 37,
+      "code": "37",
+      "title": "线索二叉树",
+      "normTitle": "线索二叉树",
+      "searchText": "线索二叉树\n线索二叉树\n37\n37线索二叉树.md\n面对普通二叉树 当我们对二叉树进行遍历的时候我们只能从头结点来进行遍历 不可以通过一个指定的节点开始就直接进行遍历\n    如果想硬要实现的话 那么就需要再次进行一次遍历 分别保存当前的节点和上一个节点的数值\n    那么如果说 当前节点是我们要找的p节点 那么它的上一个节点 就是我们要找到的 前驱节点\n线索二叉树 ：给空指针的左指针编程它的前驱，右指针编程后继 那么 第一个节点的前驱没有就是null 最后一个的后继没有就也是null   \n    线索二叉树 如果拿到了线索二叉树的指针 那么就可以直接找到他的前驱或者是后继节点\n    在定义线索二叉树的时候 需要标记两个标志位 在链式二叉树的基础上\n            typedef struct threadnode{\n            elemtype data;\n            struct threadnode *lchild,*rchild;\n            int ltag,ratg; //左右线索标志\n        }threadnode,*threadtree;\n",
+      "files": [
+        {
+          "path": "数据结构/37线索二叉树.md",
+          "name": "37线索二叉树.md",
+          "ext": ".md",
+          "size": 1012,
+          "content": "面对普通二叉树 当我们对二叉树进行遍历的时候我们只能从头结点来进行遍历 不可以通过一个指定的节点开始就直接进行遍历\n    如果想硬要实现的话 那么就需要再次进行一次遍历 分别保存当前的节点和上一个节点的数值\n    那么如果说 当前节点是我们要找的p节点 那么它的上一个节点 就是我们要找到的 前驱节点\n线索二叉树 ：给空指针的左指针编程它的前驱，右指针编程后继 那么 第一个节点的前驱没有就是NULL 最后一个的后继没有就也是NULL   \n    线索二叉树 如果拿到了线索二叉树的指针 那么就可以直接找到他的前驱或者是后继节点\n    在定义线索二叉树的时候 需要标记两个标志位 在链式二叉树的基础上\n            typedef struct ThreadNode{\n            ElemType data;\n            struct ThreadNode *lchild,*rchild;\n            int ltag,ratg; //左右线索标志\n        }ThreadNode,*ThreadTree;\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0038",
+      "subject": "数据结构",
+      "number": 38,
+      "code": "38",
+      "title": "线索二叉树的存储结构",
+      "normTitle": "线索二叉树的存储结构",
+      "searchText": "线索二叉树的存储结构\n线索二叉树的存储结构\n38\n38线索二叉树的存储结构.cpp\n#include<iostream>\n#define maxsize 10\ntypedef int elemtype;\n\ntypedef struct threadnode{\n    elemtype data;\n    struct threadnode *lchild,*rchild;\n    int ltag,ratg; //左右线索标志\n    // 当tag = 0的时候 表示指针指向的是孩子\n    // 当tag =1 的时候 表示指针是线索\n}threadnode,*threadtree;\n",
+      "files": [
+        {
+          "path": "数据结构/38线索二叉树的存储结构.cpp",
+          "name": "38线索二叉树的存储结构.cpp",
+          "ext": ".cpp",
+          "size": 318,
+          "content": "#include<iostream>\n#define MaxSize 10\ntypedef int ElemType;\n\ntypedef struct ThreadNode{\n    ElemType data;\n    struct ThreadNode *lchild,*rchild;\n    int ltag,ratg; //左右线索标志\n    // 当tag = 0的时候 表示指针指向的是孩子\n    // 当tag =1 的时候 表示指针是线索\n}ThreadNode,*ThreadTree;\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0039",
+      "subject": "数据结构",
+      "number": 39,
+      "code": "39",
+      "title": "二叉树的线索化",
+      "normTitle": "二叉树的线索化",
+      "searchText": "二叉树的线索化\n二叉树的线索化\n39\n39二叉树的线索化.cpp\n#include<iostream>\n#define maxsize 10\ntypedef int elemtype;\ntypedef struct threadnode{\n    elemtype data;\n    struct threadnode *lchild,*rchild;\n    int ltag,rtag; //左右线索标志\n    // 当tag = 0的时候 表示指针指向的是孩子\n    // 当tag =1 的时候 表示指针是线索\n}threadnode,*threadtree;\n// 设置一个全角变量pre 指向当前访问节点的前驱\nthreadnode * pre = null;\n\n// 中序线索化二叉树t\nvoid createinthread(threadtree t){\n    pre = null;  //pre的初始值 设置成为null\n    if(t!= null){  //检验是不是空二叉树\n        inthread(t);  //中序线索化二叉树\n        if(pre->rchild==null)   //注意！一定要对最后的节点进行处理\n            pre->rtag = 1;\n    } \n}\n// 中序遍历二叉树 一边遍历一边线索化\nvoid inthread(threadtree t){\n    if(t!=null){\n        inthread(t->lchild);  //中序遍历左子树\n        visit(t);\n        inthread(t->rchild);\n    }   \n}\n// 线索化\nvoid visit(threadnode *q){\n    if(q->lchild==null){ //左子树为空 建立前驱线索\n        q->lchild = pre;\n        q->ltag = 1;\n    }\n    if(pre!=null&&pre->rchild==null){\n        pre->rchild = q;\n        pre->rtag =1;\n    } \n    pre = q;\n}\n// 此方法 先序 中序 后序都是通用的（切换位置遍历的顺序即可）\n/*如果是先序线索化（已经访问完了左子树 然后再访问根节点） 会出现死循环的情况 那么我们就需要对遍历代码进行修改\nvoid inthread(threadtree t){\n    if(t!=null){\n        visit(t);\n        if(pre->ltrag == 0) //lchild不是前驱线索\n        inthread(t->lchild);  //中序遍历左子树\n        inthread(t->rchild);\n    }   \n}\n*/ ",
+      "files": [
+        {
+          "path": "数据结构/39二叉树的线索化.cpp",
+          "name": "39二叉树的线索化.cpp",
+          "ext": ".cpp",
+          "size": 1679,
+          "content": "#include<iostream>\n#define MaxSize 10\ntypedef int ElemType;\ntypedef struct ThreadNode{\n    ElemType data;\n    struct ThreadNode *lchild,*rchild;\n    int ltag,rtag; //左右线索标志\n    // 当tag = 0的时候 表示指针指向的是孩子\n    // 当tag =1 的时候 表示指针是线索\n}ThreadNode,*ThreadTree;\n// 设置一个全角变量pre 指向当前访问节点的前驱\nThreadNode * pre = NULL;\n\n// 中序线索化二叉树T\nvoid CreateInThread(ThreadTree T){\n    pre = NULL;  //pre的初始值 设置成为NULL\n    if(T!= NULL){  //检验是不是空二叉树\n        InThread(T);  //中序线索化二叉树\n        if(pre->rchild==NULL)   //注意！一定要对最后的节点进行处理\n            pre->rtag = 1;\n    } \n}\n// 中序遍历二叉树 一边遍历一边线索化\nvoid InThread(ThreadTree T){\n    if(T!=NULL){\n        InThread(T->lchild);  //中序遍历左子树\n        visit(T);\n        InThread(T->rchild);\n    }   \n}\n// 线索化\nvoid visit(ThreadNode *q){\n    if(q->lchild==NULL){ //左子树为空 建立前驱线索\n        q->lchild = pre;\n        q->ltag = 1;\n    }\n    if(pre!=NULL&&pre->rchild==NULL){\n        pre->rchild = q;\n        pre->rtag =1;\n    } \n    pre = q;\n}\n// 此方法 先序 中序 后序都是通用的（切换位置遍历的顺序即可）\n/*如果是先序线索化（已经访问完了左子树 然后再访问根节点） 会出现死循环的情况 那么我们就需要对遍历代码进行修改\nvoid InThread(ThreadTree T){\n    if(T!=NULL){\n        visit(T);\n        if(pre->ltrag == 0) //lchild不是前驱线索\n        InThread(T->lchild);  //中序遍历左子树\n        InThread(T->rchild);\n    }   \n}\n*/ "
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0040",
+      "subject": "数据结构",
+      "number": 40,
+      "code": "40",
+      "title": "线索二叉树找前驱和后继",
+      "normTitle": "线索二叉树找前驱和后继",
+      "searchText": "线索二叉树找前驱和后继\n线索二叉树找前驱和后继\n40\n40线索二叉树找前驱和后继.cpp\n#include \"./head.h\" \ntypedef struct threadnode{\n    elemtype data;\n    struct threadnode *lchild,*rchild;\n    int ltag,rtag; //左右线索标志\n    // 当tag = 0的时候 表示指针指向的是孩子\n    // 当tag =1 的时候 表示指针是线索\n}threadnode,*threadtree;\n/*\n    中序后继\n    在已经完成线索化的前提下：\n        如果这个节点的度为2 那么按照中序遍历 它的后继应该是“当前的节点的右孩子的「左孩子」的循环\n*/\n\n// 找到以p为根的子树中，第一个被中序遍历的节点\nthreadnode *firstnode(threadnode *p){\n    // 循环找到最左下的节点（不一定是叶子节点）\n    while(p->ltag==0) p=p->lchild;\n    return p;\n}\n\n// 那么联合起来的话 就是\nthreadnode *nextnode(threadnode *p){\n    // 右子树中最左下的节点\n    if(p->rtag == 0) return firstnode(p->rchild);\n    else return p->rchild;\n}\n\nvoid visit(threadnode *t){\n    printf(\"%s\",t->data);\n}\n\n// 接下来 利用这两个函数就可以不用递归方式调用 仅仅用一个for循环 就遍历这一整个树\nvoid inorder(threadnode *t){\n    for(threadnode *p = firstnode(t);p != null;p=nextnode(p)){\n        visit(p);\n    }\n}\n// 中序线索二叉树找中序前序\n// 有了前面的基础就可以发现了 中序遍历的前序 也就是 当前的节点的 左孩子的「右孩子」的循环\nthreadnode *lastnode(threadnode *p){\n    // 循环找到最右下的节点（不宜当是叶子节点）\n    while(p->rtag == 0) p=p->rchild;\n    return p;\n}\n//在中序线索二叉树中找到节点p的前驱节点\nthreadnode *prenode(threadnode *p){\n    // 左子树中最右下的节点\n    if(p->ltag == 0) return lastnode(p->lchild);\n    else return p->lchild;  //ltag =1 那么就直接返回前驱线索\n}\n\n//对中序线索二叉树进行逆向的中序遍历\nvoid revinorder(threadnode *t){\n    for(threadnode *p = lastnode(t);p!=null;p = prenode(p)){\n        visit(p);\n    }\n}\n\n//对于先序后继 如果他有左孩子 那么 它的后继就是左孩子 \n//如果他没有左孩子 那么它就肯定有右孩子 那么它的后继 就是右孩子\n// 先序链表 它的第一个就是跟节点 那么它的左右孩子 只能是它的后继 所以 没有办法直接找到他的前驱节点 \n// 对于先序前驱\n// 想找到他的前驱那么它就需要在定义的时候 定义成三叉链表或者是 按照土办法重新遍历一遍\n// 如果能找到p的父节点并且p是左孩子 那么p的父节点即为其前驱\n// 如果能找到p的父节点 并且p是右孩子，它是左兄弟为空 那么p的父节点就是它的前驱节点\n// 如果能找到p的父节点 并且p的右孩子，它左兄弟非空，那么p的前驱为左兄弟子树中最后一个被先序遍历的节点\n\n// 对于后序前驱\n// 如果他有左孩子 并且有右孩子 那么它的前驱节点就是它的右孩子\n// 如果他有左孩子 但是没有右孩子 那么它的前驱节点就是它的左孩子\n// 对于后序后继\n// 它的根节点是最后一个 所以没有办法找到他的后继节点 或者是 按照土办法 从头开始进行遍历\n// 按照三叉链表\n// 如果能找到p的父节点 并且p是右孩子 那么p的父节点就是它的后继节点\n// 如果能找到p的父节点 并且p是左孩子 它的右兄弟是空 那么它的父节点就是它的后继结点\n// 如果能找到p的父节点 并且p是左孩子 它的右兄弟是非空 那么他的后继节点就是 它的右兄弟的访问的第一个节点\n// 如果p是根节点 没有父节点 那么它也就没后继节点\n",
+      "files": [
+        {
+          "path": "数据结构/40线索二叉树找前驱和后继.cpp",
+          "name": "40线索二叉树找前驱和后继.cpp",
+          "ext": ".cpp",
+          "size": 3589,
+          "content": "#include \"./head.h\" \ntypedef struct ThreadNode{\n    ElemType data;\n    struct ThreadNode *lchild,*rchild;\n    int ltag,rtag; //左右线索标志\n    // 当tag = 0的时候 表示指针指向的是孩子\n    // 当tag =1 的时候 表示指针是线索\n}ThreadNode,*ThreadTree;\n/*\n    中序后继\n    在已经完成线索化的前提下：\n        如果这个节点的度为2 那么按照中序遍历 它的后继应该是“当前的节点的右孩子的「左孩子」的循环\n*/\n\n// 找到以P为根的子树中，第一个被中序遍历的节点\nThreadNode *Firstnode(ThreadNode *p){\n    // 循环找到最左下的节点（不一定是叶子节点）\n    while(p->ltag==0) p=p->lchild;\n    return p;\n}\n\n// 那么联合起来的话 就是\nThreadNode *NextNode(ThreadNode *p){\n    // 右子树中最左下的节点\n    if(p->rtag == 0) return Firstnode(p->rchild);\n    else return p->rchild;\n}\n\nvoid visit(ThreadNode *T){\n    printf(\"%s\",T->data);\n}\n\n// 接下来 利用这两个函数就可以不用递归方式调用 仅仅用一个for循环 就遍历这一整个树\nvoid Inorder(ThreadNode *T){\n    for(ThreadNode *p = Firstnode(T);p != NULL;p=NextNode(p)){\n        visit(p);\n    }\n}\n// 中序线索二叉树找中序前序\n// 有了前面的基础就可以发现了 中序遍历的前序 也就是 当前的节点的 左孩子的「右孩子」的循环\nThreadNode *Lastnode(ThreadNode *p){\n    // 循环找到最右下的节点（不宜当是叶子节点）\n    while(p->rtag == 0) p=p->rchild;\n    return p;\n}\n//在中序线索二叉树中找到节点p的前驱节点\nThreadNode *Prenode(ThreadNode *p){\n    // 左子树中最右下的节点\n    if(p->ltag == 0) return Lastnode(p->lchild);\n    else return p->lchild;  //ltag =1 那么就直接返回前驱线索\n}\n\n//对中序线索二叉树进行逆向的中序遍历\nvoid RevInorder(ThreadNode *T){\n    for(ThreadNode *p = Lastnode(T);p!=NULL;p = Prenode(p)){\n        visit(p);\n    }\n}\n\n//对于先序后继 如果他有左孩子 那么 它的后继就是左孩子 \n//如果他没有左孩子 那么它就肯定有右孩子 那么它的后继 就是右孩子\n// 先序链表 它的第一个就是跟节点 那么它的左右孩子 只能是它的后继 所以 没有办法直接找到他的前驱节点 \n// 对于先序前驱\n// 想找到他的前驱那么它就需要在定义的时候 定义成三叉链表或者是 按照土办法重新遍历一遍\n// 如果能找到p的父节点并且p是左孩子 那么p的父节点即为其前驱\n// 如果能找到p的父节点 并且p是右孩子，它是左兄弟为空 那么p的父节点就是它的前驱节点\n// 如果能找到p的父节点 并且p的右孩子，它左兄弟非空，那么p的前驱为左兄弟子树中最后一个被先序遍历的节点\n\n// 对于后序前驱\n// 如果他有左孩子 并且有右孩子 那么它的前驱节点就是它的右孩子\n// 如果他有左孩子 但是没有右孩子 那么它的前驱节点就是它的左孩子\n// 对于后序后继\n// 它的根节点是最后一个 所以没有办法找到他的后继节点 或者是 按照土办法 从头开始进行遍历\n// 按照三叉链表\n// 如果能找到p的父节点 并且p是右孩子 那么p的父节点就是它的后继节点\n// 如果能找到p的父节点 并且p是左孩子 它的右兄弟是空 那么它的父节点就是它的后继结点\n// 如果能找到p的父节点 并且p是左孩子 它的右兄弟是非空 那么他的后继节点就是 它的右兄弟的访问的第一个节点\n// 如果p是根节点 没有父节点 那么它也就没后继节点\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0041",
+      "subject": "数据结构",
+      "number": 41,
+      "code": "41",
+      "title": "树的存储结构",
+      "normTitle": "树的存储结构",
+      "searchText": "树的存储结构\n树的存储结构\n41\n41_树的存储结构.cpp\n#include \"head.h\"\n/*\n树的存储结构\n    1 树的逻辑结构回顾\n    2 双亲表示法（顺序存储）\n    3 孩子表示发（顺序+链式存储）\n    4 孩子兄弟表示法（链式存储）\n*/\n/*\n    树是n个节点的有限集合 当n=0的时候 称为空树 这个是一个特殊情况\n    在任意一个非空树当中应该满足：\n        1 有且仅有一个特定的根 被称为根的节点\n        2 当n>1时，其余节点可分为m个互不相交的有限集合，其中每个集合本身又是一棵树，并且称为根节点的子树\n    树是一种递归定义的数据结构\n    二叉树：一个分支节点最多只能有两颗子树\n    树：一个分支节点可以有多可子树 \n\n    我们在进行顺序存储的时候的思路：有那个数组顺序存储各个节点，每个节点保存数据元素。指向双亲节点（父节点）的时针\n    这样的话 每个非根节点的双亲指针 = 父节点在数组中的下标 根节点没有父节点 所以根节点的双亲指针 = -1\n    这个方法也可以用来存储数 给等于-1的值改成很多个就是森林 有很多树在一起互不相交的就是森林\n    这个方法 找父亲可以一键找到 直接访问它的parent指针 但是访问它的孩子 查看他有多少个孩子 还有都谁是它的孩子 那么就需要 给一整个树全部都遍历一遍\n    所以这个双亲表示法 只适用于 找父亲多 找孩子少的应用场景 比如“并查集”\n*/\n#define max_tree_size 100 //树中最多的节点数\ntypedef struct{   //树的节点定义\n    elemtype data;  //数据元素\n    int parent;    //双亲位置域\n}ptnode;\ntypedef struct{  //树的类型定义\n    ptnode nodes[max_tree_size]; //双亲表示\n    int n  //节点数\n}ptree;\n/*\n孩子表示法 \n    用数组顺序存储各个节点 每个节点中保存数据元素，孩子链表头指针\n    这个方法是顺序存储和链式存储的组合 用顺序存储的方式存储链式存储\n    最上面的几个节点就像是火车头一样的\n    这个方法 也一样可以存储森林 不一样的是 需要在最后的结构体的位置 定义出来很多个根的位置 可以弄一个数组或者是很多个变量？？？\n    这个方法的优点就是找孩子比较方便 缺点是找双亲（父节点）不方便，只能遍历每个链表 \n    适用于找孩子多 找父亲少的场景 如 服务流程图\n*/\nstruct ctnode{\n    int child; //孩子节点在数组中的位置\n    struct ctnode *next; //下一个孩子\n};\ntypedef struct{\n    elemtype data;\n    struct ctnode *firstchild; //第一个孩子\n}ctbox;\ntypedef struct{\n    ctbox nodes[max_tree_size];\n    int n,r; //节点数和根的位置\n}ctree;\n/*\n孩子兄弟表示法\n    树的孩子兄弟表示法 与二叉树相似的采用二叉链表实现，每个节点内保存数据元素和两个指针，但是两个指针的含义与二叉树节点不同\n    这个是用链式存储来表示的 左孩子右兄弟\n    这个方法也可以用来森林 森林中每棵树的根节点视为平级的兄弟关系\n*/\ntypedef struct csnode{\n    elemtype data;                           //数据域\n    struct csnode *firstchild,*nextsibling;  //第一个孩子和右兄弟指针\n}csnode,*cstree;\n",
+      "files": [
+        {
+          "path": "数据结构/41_树的存储结构.cpp",
+          "name": "41_树的存储结构.cpp",
+          "ext": ".cpp",
+          "size": 3283,
+          "content": "#include \"head.h\"\n/*\n树的存储结构\n    1 树的逻辑结构回顾\n    2 双亲表示法（顺序存储）\n    3 孩子表示发（顺序+链式存储）\n    4 孩子兄弟表示法（链式存储）\n*/\n/*\n    树是n个节点的有限集合 当n=0的时候 称为空树 这个是一个特殊情况\n    在任意一个非空树当中应该满足：\n        1 有且仅有一个特定的根 被称为根的节点\n        2 当n>1时，其余节点可分为m个互不相交的有限集合，其中每个集合本身又是一棵树，并且称为根节点的子树\n    树是一种递归定义的数据结构\n    二叉树：一个分支节点最多只能有两颗子树\n    树：一个分支节点可以有多可子树 \n\n    我们在进行顺序存储的时候的思路：有那个数组顺序存储各个节点，每个节点保存数据元素。指向双亲节点（父节点）的时针\n    这样的话 每个非根节点的双亲指针 = 父节点在数组中的下标 根节点没有父节点 所以根节点的双亲指针 = -1\n    这个方法也可以用来存储数 给等于-1的值改成很多个就是森林 有很多树在一起互不相交的就是森林\n    这个方法 找父亲可以一键找到 直接访问它的parent指针 但是访问它的孩子 查看他有多少个孩子 还有都谁是它的孩子 那么就需要 给一整个树全部都遍历一遍\n    所以这个双亲表示法 只适用于 找父亲多 找孩子少的应用场景 比如“并查集”\n*/\n#define MAX_TREE_SIZE 100 //树中最多的节点数\ntypedef struct{   //树的节点定义\n    ElemType data;  //数据元素\n    int parent;    //双亲位置域\n}PTNode;\ntypedef struct{  //树的类型定义\n    PTNode nodes[MAX_TREE_SIZE]; //双亲表示\n    int n  //节点数\n}PTree;\n/*\n孩子表示法 \n    用数组顺序存储各个节点 每个节点中保存数据元素，孩子链表头指针\n    这个方法是顺序存储和链式存储的组合 用顺序存储的方式存储链式存储\n    最上面的几个节点就像是火车头一样的\n    这个方法 也一样可以存储森林 不一样的是 需要在最后的结构体的位置 定义出来很多个根的位置 可以弄一个数组或者是很多个变量？？？\n    这个方法的优点就是找孩子比较方便 缺点是找双亲（父节点）不方便，只能遍历每个链表 \n    适用于找孩子多 找父亲少的场景 如 服务流程图\n*/\nstruct CTNode{\n    int child; //孩子节点在数组中的位置\n    struct CTNode *next; //下一个孩子\n};\ntypedef struct{\n    ElemType data;\n    struct CTNode *firstChild; //第一个孩子\n}CTBox;\ntypedef struct{\n    CTBox nodes[MAX_TREE_SIZE];\n    int n,r; //节点数和根的位置\n}CTree;\n/*\n孩子兄弟表示法\n    树的孩子兄弟表示法 与二叉树相似的采用二叉链表实现，每个节点内保存数据元素和两个指针，但是两个指针的含义与二叉树节点不同\n    这个是用链式存储来表示的 左孩子右兄弟\n    这个方法也可以用来森林 森林中每棵树的根节点视为平级的兄弟关系\n*/\ntypedef struct CSNode{\n    ElemType data;                           //数据域\n    struct CSNode *firstChild,*nextsibling;  //第一个孩子和右兄弟指针\n}CSNode,*CSTree;\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0042",
+      "subject": "数据结构",
+      "number": 42,
+      "code": "42",
+      "title": "树，森林与二叉树之间的转换",
+      "normTitle": "树，森林与二叉树之间的转换",
+      "searchText": "树，森林与二叉树之间的转换\n树，森林与二叉树之间的转换\n42\n42_树，森林与二叉树之间的转换.cpp\n#include \"head.h\"\n/*\n\n 树转换成二叉树 \n本质上就是孩子兄弟表示法\n1先在二叉树中 画一个根节点\n2按照 树的层序 依次处理每个节点\n3处理节点的方法 左孩子右兄弟： 如果当前处理的节点现在在树当中有孩子 \n就把所有的孩子节点用右指针串成糖葫芦 并且给第一个孩子挂在当前节点的左指针下\n\n 森林 转 二叉树\n1先把所有树的根节点画出来，在二叉树中用右指针串成糖葫芦\n2按照 森林的层序 依次处理每个节点\n3处理节点的方法 左孩子右兄弟： 如果当前处理的节点现在在树当中有孩子 \n就把所有的孩子节点 用右指针串成糖葫芦 并且给第一个孩子挂在当前节点的左指针下\n4 森林中各棵树的根节点视为平级的兄弟关系\n\n 二叉树 转 树 \n1先画出树的根节点\n2从树的根节点开始 按照 “树的层序” 恢复每个节点的孩子\n如何恢复一个节点的左孩子：在二叉树当中 如果当前处理的节点有左孩子就把左孩子和左孩子的一整串的右指针拆下来\n\n 二叉树 转 森林\n1 先把二叉树的根节点和“一整串右指针的糖葫芦” 拆下来，作为多颗树的根节点\n2 按照 “森林的层序” 恢复 恢复每个节点的孩子\n如何恢复 一个节点的孩子：在二叉树中 如果当前处理的节点有左孩子 就把左孩子和”一整串右指针糖葫芦“拆下来 按顺序挂在当前节点的下方\n\n",
+      "files": [
+        {
+          "path": "数据结构/42_树，森林与二叉树之间的转换.cpp",
+          "name": "42_树，森林与二叉树之间的转换.cpp",
+          "ext": ".cpp",
+          "size": 1487,
+          "content": "#include \"head.h\"\n/*\n\n 树转换成二叉树 \n本质上就是孩子兄弟表示法\n1先在二叉树中 画一个根节点\n2按照 树的层序 依次处理每个节点\n3处理节点的方法 左孩子右兄弟： 如果当前处理的节点现在在树当中有孩子 \n就把所有的孩子节点用右指针串成糖葫芦 并且给第一个孩子挂在当前节点的左指针下\n\n 森林 转 二叉树\n1先把所有树的根节点画出来，在二叉树中用右指针串成糖葫芦\n2按照 森林的层序 依次处理每个节点\n3处理节点的方法 左孩子右兄弟： 如果当前处理的节点现在在树当中有孩子 \n就把所有的孩子节点 用右指针串成糖葫芦 并且给第一个孩子挂在当前节点的左指针下\n4 森林中各棵树的根节点视为平级的兄弟关系\n\n 二叉树 转 树 \n1先画出树的根节点\n2从树的根节点开始 按照 “树的层序” 恢复每个节点的孩子\n如何恢复一个节点的左孩子：在二叉树当中 如果当前处理的节点有左孩子就把左孩子和左孩子的一整串的右指针拆下来\n\n 二叉树 转 森林\n1 先把二叉树的根节点和“一整串右指针的糖葫芦” 拆下来，作为多颗树的根节点\n2 按照 “森林的层序” 恢复 恢复每个节点的孩子\n如何恢复 一个节点的孩子：在二叉树中 如果当前处理的节点有左孩子 就把左孩子和”一整串右指针糖葫芦“拆下来 按顺序挂在当前节点的下方\n\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0043",
+      "subject": "数据结构",
+      "number": 43,
+      "code": "43",
+      "title": "树和森林的遍历",
+      "normTitle": "树和森林的遍历",
+      "searchText": "树和森林的遍历\n树和森林的遍历\n43\n43_树和森林的遍历.cpp\n#include \"head.h\"\n/*\n    树的遍历 \n        先根遍历 ：优先让树往左走\n        后根遍历 ：优先让树往左走 \n        层序遍历\n        树的先跟遍历 和后跟遍历 是深度优先遍历\n        树的层序遍历 是广度优先遍历\n    森林的遍历\n        先序遍历\n        中序遍历 \n*/\n\n//树的先根遍历\n/*\n    void preorder(treenode *r){\n    if(r != null){\n        visit(r) //访问根节点\n        while (r还有下一个子树t) {\n            preorder(t) //先根遍历下一棵子树\n        }\n    }\n}\n树的先根遍历序列 和 这个树对应的二叉树的 先序序列相同\n*/\n\n//树的后跟遍历 \n/*\n    void postorder(treenode *r){\n    if(r!=null){\n        while (r还有下一个子树t) {\n            postorder(t); //后跟遍历下一个子树\n        visit(r); //访问根节点\n        }\n    }\n}\n树的后跟遍历优先是向左下走 树的后跟遍历序列与这个树相应的二叉树的中序序列是相同的\n*/\n\n//树的层序遍历\n/*\n树的层序遍历依旧用队列实现\n    1若树非空 则根节点入队\n    2若队列非空 队头元素 出队 并访问 同时将该元素的孩子依次入队\n    3重复2直到队列为空\n*/\n\n\n//森林的遍历----------------------------------------------------------------------------\n\n//先序遍历森林\n/*\n    若森林为非空 按如下规则进行遍历\n    1 访问森林中第一棵树的根节点\n    2 先序遍历第一棵树中根节点的子树森林\n    3先序遍历除了第一棵树之后剩余的树构成的森林 \n    //效果等同于 依次对各个树 进行 先根遍历 \n*/\n\n//中序遍历森林\n/*\n    若森林为非空 按如下规则进行遍历\n    中序遍历森林中的第一棵树的个节点的子树森林\n    访问第一棵树的根节点 \n    中序遍历除去第一棵树之后剩余的树构成的森林\n    //效果等同于 依次对各个树 进行 后根遍历 \n    //给他转换成二叉树 它对 转换之后的二叉树的 中序遍历是相同的 \n*/\n",
+      "files": [
+        {
+          "path": "数据结构/43_树和森林的遍历.cpp",
+          "name": "43_树和森林的遍历.cpp",
+          "ext": ".cpp",
+          "size": 2036,
+          "content": "#include \"head.h\"\n/*\n    树的遍历 \n        先根遍历 ：优先让树往左走\n        后根遍历 ：优先让树往左走 \n        层序遍历\n        树的先跟遍历 和后跟遍历 是深度优先遍历\n        树的层序遍历 是广度优先遍历\n    森林的遍历\n        先序遍历\n        中序遍历 \n*/\n\n//树的先根遍历\n/*\n    void PreOrder(TreeNode *R){\n    if(R != NULL){\n        visit(R) //访问根节点\n        while (R还有下一个子树T) {\n            PreOrder(T) //先根遍历下一棵子树\n        }\n    }\n}\n树的先根遍历序列 和 这个树对应的二叉树的 先序序列相同\n*/\n\n//树的后跟遍历 \n/*\n    void PostOrder(TreeNode *R){\n    if(R!=NULL){\n        while (R还有下一个子树T) {\n            PostOrder(T); //后跟遍历下一个子树\n        visit(R); //访问根节点\n        }\n    }\n}\n树的后跟遍历优先是向左下走 树的后跟遍历序列与这个树相应的二叉树的中序序列是相同的\n*/\n\n//树的层序遍历\n/*\n树的层序遍历依旧用队列实现\n    1若树非空 则根节点入队\n    2若队列非空 队头元素 出队 并访问 同时将该元素的孩子依次入队\n    3重复2直到队列为空\n*/\n\n\n//森林的遍历----------------------------------------------------------------------------\n\n//先序遍历森林\n/*\n    若森林为非空 按如下规则进行遍历\n    1 访问森林中第一棵树的根节点\n    2 先序遍历第一棵树中根节点的子树森林\n    3先序遍历除了第一棵树之后剩余的树构成的森林 \n    //效果等同于 依次对各个树 进行 先根遍历 \n*/\n\n//中序遍历森林\n/*\n    若森林为非空 按如下规则进行遍历\n    中序遍历森林中的第一棵树的个节点的子树森林\n    访问第一棵树的根节点 \n    中序遍历除去第一棵树之后剩余的树构成的森林\n    //效果等同于 依次对各个树 进行 后根遍历 \n    //给他转换成二叉树 它对 转换之后的二叉树的 中序遍历是相同的 \n*/\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0044",
+      "subject": "数据结构",
+      "number": 44,
+      "code": "44",
+      "title": "哈夫曼树",
+      "normTitle": "哈夫曼树",
+      "searchText": "哈夫曼树\n哈夫曼树\n44\n44_哈夫曼树.cpp\n#include \"head.h\"\n/*\n    哈夫曼树\n        带权路径长度\n        哈夫曼树的定义\n        哈夫曼树的构造\n        哈夫曼编码\n*/\n\n//节点的权 ：有某种显示含义的数值（如 表示节点的重要性等）\n//\n//节点的带权路径长度： 从树的根到该节点的路径长度（经过的边数）与该节点上权值的乘积\n//\n//树的带权路径长度：树中所有叶节点的带权路径长度之和 （wpl,weight path length） \n//\n//哈夫曼树 ： 在含有n个带权叶节点的二叉树中，其中带权路径长度（wpl）最小的二叉树 称为哈夫曼树，也称最优二叉树\n//\n//哈夫曼树的构造\n/*\n    1将n个节点分别作为n棵仅含一个节点的二叉树 构成森林f\n    2构造一个新节点，从f中选取两颗根节点权值最小的数作为新节点的左右子树，并且将新节点的权值置左右子树上根节点的权值之和\n    3从f中删除刚才选出的两棵树，同时将新得到的树加入f中\n    4重复2和3的步骤 直至f中只剩下一棵树为止\n\n-----------------------------------------------------------\n\n    1每个初始节点最终都称为叶子节点，且权值越小的节点到根节点的路径长度越大\n    2哈夫曼树的节点数为总数的2n-1\n    3哈夫曼树中不存在度为1的节点\n    4哈夫曼树不唯一 但wpl必然相同且为最优\n*/\n//哈夫曼编码 \n//可变长度编码：允许对于不同字符用不等长的二进制位表示\n//固定长度编码：每个字符用相等长度的二进制位表示\n//  用的时候要注意 不能出现字符之间的 混乱比如\n//      c-0 a-10 b-111 d-110 这四个子不论是怎么写 都不会有重复\n//      但是    c-0 a-1 b-111 d-110 就会有重复 0111111110 不知道当中有几个a 几个b 几个c \n//  在设计编码的时候 用哈夫曼树 给最常用的 弄在最上面 给最不常用的 弄在最下面 \n//  给左孩子叫做1 给右孩子叫做0 就不会出现这个情况 而且 编码会更加好用\n//  那么 这种由哈夫曼树 参与构造的编码 就叫做哈夫曼编码\n//  哈夫曼树 不是唯一的 那么哈夫曼编码 也一样不是唯一的\n//  哈夫曼树可以用于压缩 看文件当中的英文字母的使用率 来构建哈夫曼树 \n",
+      "files": [
+        {
+          "path": "数据结构/44_哈夫曼树.cpp",
+          "name": "44_哈夫曼树.cpp",
+          "ext": ".cpp",
+          "size": 2295,
+          "content": "#include \"head.h\"\n/*\n    哈夫曼树\n        带权路径长度\n        哈夫曼树的定义\n        哈夫曼树的构造\n        哈夫曼编码\n*/\n\n//节点的权 ：有某种显示含义的数值（如 表示节点的重要性等）\n//\n//节点的带权路径长度： 从树的根到该节点的路径长度（经过的边数）与该节点上权值的乘积\n//\n//树的带权路径长度：树中所有叶节点的带权路径长度之和 （WPL,Weight Path Length） \n//\n//哈夫曼树 ： 在含有n个带权叶节点的二叉树中，其中带权路径长度（wpl）最小的二叉树 称为哈夫曼树，也称最优二叉树\n//\n//哈夫曼树的构造\n/*\n    1将n个节点分别作为n棵仅含一个节点的二叉树 构成森林F\n    2构造一个新节点，从F中选取两颗根节点权值最小的数作为新节点的左右子树，并且将新节点的权值置左右子树上根节点的权值之和\n    3从F中删除刚才选出的两棵树，同时将新得到的树加入F中\n    4重复2和3的步骤 直至F中只剩下一棵树为止\n\n-----------------------------------------------------------\n\n    1每个初始节点最终都称为叶子节点，且权值越小的节点到根节点的路径长度越大\n    2哈夫曼树的节点数为总数的2n-1\n    3哈夫曼树中不存在度为1的节点\n    4哈夫曼树不唯一 但WPL必然相同且为最优\n*/\n//哈夫曼编码 \n//可变长度编码：允许对于不同字符用不等长的二进制位表示\n//固定长度编码：每个字符用相等长度的二进制位表示\n//  用的时候要注意 不能出现字符之间的 混乱比如\n//      C-0 A-10 B-111 D-110 这四个子不论是怎么写 都不会有重复\n//      但是    C-0 A-1 B-111 D-110 就会有重复 0111111110 不知道当中有几个A 几个B 几个C \n//  在设计编码的时候 用哈夫曼树 给最常用的 弄在最上面 给最不常用的 弄在最下面 \n//  给左孩子叫做1 给右孩子叫做0 就不会出现这个情况 而且 编码会更加好用\n//  那么 这种由哈夫曼树 参与构造的编码 就叫做哈夫曼编码\n//  哈夫曼树 不是唯一的 那么哈夫曼编码 也一样不是唯一的\n//  哈夫曼树可以用于压缩 看文件当中的英文字母的使用率 来构建哈夫曼树 \n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0045",
+      "subject": "数据结构",
+      "number": 45,
+      "code": "45",
+      "title": "并查集",
+      "normTitle": "并查集",
+      "searchText": "并查集\n并查集\n45\n45_并查集.cpp\n#include \"head.h\"\n/*\n并查集：\n    如何实现”集合的关系“\n    ”并查集“的代码实现\n    ”并查集“的优化\n*/\n//双亲表示法\ntypedef struct{\n    elemtype data;\n    int parent;\n}ptnode;\ntypedef struct{\n    ptnode nodes[maxsize]; //用于双亲表示\n    int n ;\n}ptree;\n\n/*\n并查集就是用这个双亲表示法来进行存储\n那么直线并和查的两个操作\n    find 查操作 就一直向上找双亲 一直到双亲的下标等于-2\n    union 并操作 就给find 到的那个那个东西的下标成你想并的那个数组的下标 \n*/\n\n//并查集的初始化\n//并查集在最初的时候 还没有进行分类的时候 所有的元素 都事属于自己的 所以下标都是-1 \n//所以在进行初始化的时候可以用for循环直接边写\n#define size 13\n\nint ufset[size];\n\nvoid initial(int s[])\n{\n    for(int i=0;i<size;i++)\n        s[i] = -1;\n}\n\nint find(int s[],int x){\n    while (s[x] >= 0) { //循环找到x的根\n        x = s[x]\n    }\n    return x; \n    //最坏时间复杂度是o(n)\n}\n\nvoid union(int s[],int root1,int root2){\n    //要求root1和root2是两个不同的集合\n    if (root1 == root2) {\n        return;\n    }\n    s[root2] = root1;\n    //最坏时间复杂度是o(1)\n}\n\n//如果知道两个函数 想给他们所在的类进行归并 那么就可以先find 再union \n\n\n//对并查集进行优化：\n//思路：\n//  主要是find函数 他的查找 是直接去找他的父节点 那么我们就可以 通过降低这个树的高度 来使时间复杂度降低 \n//  所以可以让一个小树 合并到一个大树当中 那么虽然树的深度不变 所展示的东西会更多\n//  \n//  1 用根节点的绝对值表示树的节点总数 \n//  2 union操作 让小树合并到大树 \nvoid fix_union(int s[],int root1,int root2){\n    if(root1 = root2) return;\n    if(s[root2] > s[root1]) { //用负数来存储节点 数字更小的 它的节点数更加的多\n        s[root1] += s[root2]; //累加节点总数\n        s[root2] = root1; //小树合并到大树\n    }else{\n        s[root2] += s[root1];  //累加节点总数\n        s[root1] = root2;   //小树合并成为大树\n    }\n}\n//优化之后的数的高度 就 不会超过log2n + 1 \n// 优化之后的 find 的 时间复杂度 就不会超过log2n\n\n\n",
+      "files": [
+        {
+          "path": "数据结构/45_并查集.cpp",
+          "name": "45_并查集.cpp",
+          "ext": ".cpp",
+          "size": 2288,
+          "content": "#include \"head.h\"\n/*\n并查集：\n    如何实现”集合的关系“\n    ”并查集“的代码实现\n    ”并查集“的优化\n*/\n//双亲表示法\ntypedef struct{\n    ELemType data;\n    int parent;\n}PTNode;\ntypedef struct{\n    PTNode nodes[MaxSize]; //用于双亲表示\n    int n ;\n}PTree;\n\n/*\n并查集就是用这个双亲表示法来进行存储\n那么直线并和查的两个操作\n    FIND 查操作 就一直向上找双亲 一直到双亲的下标等于-2\n    Union 并操作 就给FIND 到的那个那个东西的下标成你想并的那个数组的下标 \n*/\n\n//并查集的初始化\n//并查集在最初的时候 还没有进行分类的时候 所有的元素 都事属于自己的 所以下标都是-1 \n//所以在进行初始化的时候可以用for循环直接边写\n#define SIZE 13\n\nint UFSet[SIZE];\n\nvoid Initial(int S[])\n{\n    for(int i=0;i<SIZE;i++)\n        S[i] = -1;\n}\n\nint FInd(int S[],int x){\n    while (S[x] >= 0) { //循环找到x的根\n        x = S[x]\n    }\n    return x; \n    //最坏时间复杂度是O(n)\n}\n\nvoid Union(int S[],int Root1,int Root2){\n    //要求root1和root2是两个不同的集合\n    if (Root1 == Root2) {\n        return;\n    }\n    S[Root2] = Root1;\n    //最坏时间复杂度是O(1)\n}\n\n//如果知道两个函数 想给他们所在的类进行归并 那么就可以先Find 再Union \n\n\n//对并查集进行优化：\n//思路：\n//  主要是Find函数 他的查找 是直接去找他的父节点 那么我们就可以 通过降低这个树的高度 来使时间复杂度降低 \n//  所以可以让一个小树 合并到一个大树当中 那么虽然树的深度不变 所展示的东西会更多\n//  \n//  1 用根节点的绝对值表示树的节点总数 \n//  2 Union操作 让小树合并到大树 \nvoid fix_Union(int S[],int root1,int root2){\n    if(root1 = root2) return;\n    if(S[root2] > S[root1]) { //用负数来存储节点 数字更小的 它的节点数更加的多\n        S[root1] += S[root2]; //累加节点总数\n        S[root2] = root1; //小树合并到大树\n    }else{\n        S[root2] += S[root1];  //累加节点总数\n        S[root1] = root2;   //小树合并成为大树\n    }\n}\n//优化之后的数的高度 就 不会超过log2n + 1 \n// 优化之后的 Find 的 时间复杂度 就不会超过log2n\n\n\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0046",
+      "subject": "数据结构",
+      "number": 46,
+      "code": "46",
+      "title": "并查集的终极优化",
+      "normTitle": "并查集的终极优化",
+      "searchText": "并查集的终极优化\n并查集的终极优化\n46\n46_并查集的终极优化.cpp\n#include \"head.h\"\n//并查集的终极优化\n//之前的优化： 给小树 并到大树\n//更进一步的优化：对find的优化 压缩路径 在进行find查找的时候 给查找的路径上的节点 全部都指向这一整棵树的根节点\nint find(int s[],int x){\n    int root = x;\n    while(s[root] >= 0) root = s[root]; //找到根节点\n    while (x!= root) {\n        int t = s[x]; //t指向x的父节点 进行（向上爬）找路径上的节点 \n        s[x] = root;  //一步一步的 全部指向根节点 \n        x = t         //让t向前迈步 继续 让之前的节点指向根节点\n    }\n}\n//这样的方法操作完成之后 树的高度不会超过o(α(n)) α(n)是一个增长很慢的函数\n\n",
+      "files": [
+        {
+          "path": "数据结构/46_并查集的终极优化.cpp",
+          "name": "46_并查集的终极优化.cpp",
+          "ext": ".cpp",
+          "size": 720,
+          "content": "#include \"head.h\"\n//并查集的终极优化\n//之前的优化： 给小树 并到大树\n//更进一步的优化：对Find的优化 压缩路径 在进行find查找的时候 给查找的路径上的节点 全部都指向这一整棵树的根节点\nint Find(int S[],int x){\n    int root = x;\n    while(S[root] >= 0) root = S[root]; //找到根节点\n    while (x!= root) {\n        int t = S[x]; //t指向x的父节点 进行（向上爬）找路径上的节点 \n        S[x] = root;  //一步一步的 全部指向根节点 \n        x = t         //让t向前迈步 继续 让之前的节点指向根节点\n    }\n}\n//这样的方法操作完成之后 树的高度不会超过O(α(n)) α(n)是一个增长很慢的函数\n\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0047",
+      "subject": "数据结构",
+      "number": 47,
+      "code": "47",
+      "title": "图",
+      "normTitle": "图",
+      "searchText": "图\n图\n47\n47_图.md\n47--------------图\n## 图的基本概念\n    图 g 是由顶点集v和边集e组成 记为 g = (v,e) 其中v表示图中顶点的优先非空集 e表示图中顶点之间的关系集合 \n    若v={v1,v2,...vn} 则用｜v｜表示图g中**顶点的个数** ，也成为图g的阶\n    e = {(u,v)} **用|e| 表示图g中的边数**\n    注意：线性表可以是空表，数可以是空树，但是图不可以是空图。 v一定是非空集合 但是边可以是空的 \n\n## 图的逻辑结构应用\n    1 客运站地图\n    2 地图\n    3 社交软件中的好友关系\n    4 微博 的 粉丝关注的关系\n## 图的分类 \n    无向图 \n\n        若e是无向边（简称边）的有限集合时，则图g为无向图。 边是顶点的无序对 记为(v,w)或(w,v)\n        因为(v,w)=(w,v) 其中v和w是顶点 可以说顶点w和顶点v互为邻接点 边(v,w) 依附于顶点w和v 或者说边(v,w)和顶点v,w相关联 \n\n    有向图 \n\n        若e是有向边（也称弧）的优先集合时，则图g为有向图。弧是顶点的有序对，记为<v,w>,其中v、w是顶点，\n        v称为弧尾  w成为弧头 <v,w>称为从顶点v到顶点w的弧 也称为 v邻接到w 或 w邻接自v \n        <v,w> != <w,v>\n\n    简单图\n\n        1，不存在重复边\n        2，不存在顶点到自身的边\n\n    多重图\n        \n        与简单图相反\n            存在重复边 存在顶点到自身的边 \n    \n    简单图和多重图 当中也区分有向图 和 无向图 \n    大致可以分为 简单无向图 简单有向图 多重无向图 多充有向图 \n    在数据结构这个课程里面 我们只研究简单图 \n \n    图的逻辑结构的应用 \n    \n    可以看一个人的图的边数 来分析 这个人是不是 一个“社交达人”\n    可以看一个人的图的边数 来分析 这个人是不是 一个 顶级大v\n\n## 顶点的度 入度 出度 \n    对于无向图 顶点v的度 是指依附于该顶点的边的条数 记为td(v) \n    无向图的全部顶点的度的和等于边数的2倍\n\n    对于有向图\n        入度是以顶点v为终点的有向边的数目，记为id(v)\n        出度是以顶点v为起点的有向边的数目，记为od(v)\n        顶点v的度等于其入度和出度之和，即td(v) = id(v) + od(v)\n    有向图当中 入度和出度 是一样的 都等于边的条数 \n    \n    对于n个顶点的有向图g \n    若g是强连通图 则至少有n条边\n\n    \n## 顶点和顶点之间的关系的描述 \n    \n    路径：两个顶点之间的路径是一个顶点序列\n    回路：第一个顶点和最后一个顶点相同的路被称为回路或环\n    简单路径：在路径序列当中，顶点不重复出现的路径被称为简单路径\n    简单回路：除了第一个顶点和最后一个顶点外 其余顶点不反复出现的回路 称为简单回路 \n    路径长度：路径上边的条目 \n    点到点的距离：从顶点u出发到顶点v的最短路径若存在，则此路径长度称为从u到v的距离。若从u到v根本不存在 则记该距离为 无穷 \n    \n    无向图中 若从顶点v到顶点w有路径存在，则称v和w是相通的\n    有向图中 若顶点v到顶点w和从顶点w到顶点v这一件都有路径 则称这两个顶点是强连通的 \n\n    在无向图当中 如果任意两个顶点都是连通的 那么这个图就被称为连通图 否则就是非连通图\n    在有向图当中 如果任意两个顶点都是相通的 那么这个推就被称为 强连通图 \n    \n    对于n个顶点的无向图g\n        若g是连通图 则最少有n-1条边\n        若g是非连通图，则最多有c_{n-1}^{2}条边 \n    \n    对于n个顶点的有向图g \n    若g是强连通图 则至少有n条边\n\n    子图：在原图的顶点集合和边集合中分别取一些集合生成的图 叫做子图\n        如果子图给原图的全部顶点都拿走了 那么它就叫做原图的**生成子图**\n    \n## 连通分量\n    连通分量：无向图中的极大连通子图 称为连通分量 \n        子图必须连通 且包含尽可能多的顶点和边\n        现实意义：铁路线路图（分为 大陆区域的铁路网，海南岛铁路网 台湾岛铁路网）\n\n    强连通分量： 有向图中极大强连通子图称为有向图的强连通分量\n        子图必须强连通 同时保留尽可能多的边 对于不是连通的就舍弃 保留尽可能多的边 给剩下的单独作为一个强连通子图\n\n## 生成树\n    对于无向图 连通图的生成树是包含图中全部顶点的一个 极小连通子图 一个连通图的生成树可能会有多个\n        对于一个有n个顶点的生成树来说 它会有n-1条边 \n\n## 生成森林\n    对于一个非连通无向图g 我们先求出它的连通分量 然后再对生成出来的连通分量（极大连通子图）进行生成树 这样就构成了 生成森林 \n\n边的权：在一个图中，每条边都可以标上具有某种意义的数值，该数值称为该边的权值\n\n带权图/网：边上带有权值的图被称为权值图，也称为网。\n\n带权路径长度--当图是带权图时，一条路径上所有边的权值之和，称为该路径的带权路径长度 \n\n无向完全图：无向图中任意两个顶点之间都存在边 \n有向完全图：有向图中任意两个顶点之间都存在方向相反的两条弧\n\n稀疏图：边很少的图 反之就是稠密图\n\n树：不存在回路 且连通的无向图 \n    如果树的边数 > 顶点数-1 那么 它就一定会有回路\n\n有向树：只有一个顶点的入度是0 其余的顶点的入度都是1\n\n\n\n\n\n\n\n\n",
+      "files": [
+        {
+          "path": "数据结构/47_图.md",
+          "name": "47_图.md",
+          "ext": ".md",
+          "size": 5638,
+          "content": "47--------------图\n## 图的基本概念\n    图 G 是由顶点集V和边集E组成 记为 G = (V,E) 其中V表示图中顶点的优先非空集 E表示图中顶点之间的关系集合 \n    若V={v1,v2,...vn} 则用｜V｜表示图G中**顶点的个数** ，也成为图G的阶\n    E = {(u,v)} **用|E| 表示图G中的边数**\n    注意：线性表可以是空表，数可以是空树，但是图不可以是空图。 V一定是非空集合 但是边可以是空的 \n\n## 图的逻辑结构应用\n    1 客运站地图\n    2 地图\n    3 社交软件中的好友关系\n    4 微博 的 粉丝关注的关系\n## 图的分类 \n    无向图 \n\n        若E是无向边（简称边）的有限集合时，则图G为无向图。 边是顶点的无序对 记为(v,w)或(w,v)\n        因为(v,w)=(w,v) 其中v和w是顶点 可以说顶点w和顶点v互为邻接点 边(v,w) 依附于顶点w和v 或者说边(v,w)和顶点v,w相关联 \n\n    有向图 \n\n        若E是有向边（也称弧）的优先集合时，则图G为有向图。弧是顶点的有序对，记为<v,w>,其中v、w是顶点，\n        v称为弧尾  w成为弧头 <v,w>称为从顶点v到顶点w的弧 也称为 v邻接到w 或 w邻接自v \n        <v,w> != <w,v>\n\n    简单图\n\n        1，不存在重复边\n        2，不存在顶点到自身的边\n\n    多重图\n        \n        与简单图相反\n            存在重复边 存在顶点到自身的边 \n    \n    简单图和多重图 当中也区分有向图 和 无向图 \n    大致可以分为 简单无向图 简单有向图 多重无向图 多充有向图 \n    在数据结构这个课程里面 我们只研究简单图 \n \n    图的逻辑结构的应用 \n    \n    可以看一个人的图的边数 来分析 这个人是不是 一个“社交达人”\n    可以看一个人的图的边数 来分析 这个人是不是 一个 顶级大V\n\n## 顶点的度 入度 出度 \n    对于无向图 顶点v的度 是指依附于该顶点的边的条数 记为TD(v) \n    无向图的全部顶点的度的和等于边数的2倍\n\n    对于有向图\n        入度是以顶点v为终点的有向边的数目，记为ID(v)\n        出度是以顶点v为起点的有向边的数目，记为OD(v)\n        顶点v的度等于其入度和出度之和，即TD(v) = ID(v) + OD(v)\n    有向图当中 入度和出度 是一样的 都等于边的条数 \n    \n    对于n个顶点的有向图G \n    若G是强连通图 则至少有n条边\n\n    \n## 顶点和顶点之间的关系的描述 \n    \n    路径：两个顶点之间的路径是一个顶点序列\n    回路：第一个顶点和最后一个顶点相同的路被称为回路或环\n    简单路径：在路径序列当中，顶点不重复出现的路径被称为简单路径\n    简单回路：除了第一个顶点和最后一个顶点外 其余顶点不反复出现的回路 称为简单回路 \n    路径长度：路径上边的条目 \n    点到点的距离：从顶点u出发到顶点v的最短路径若存在，则此路径长度称为从u到v的距离。若从u到v根本不存在 则记该距离为 无穷 \n    \n    无向图中 若从顶点v到顶点w有路径存在，则称v和w是相通的\n    有向图中 若顶点v到顶点w和从顶点w到顶点v这一件都有路径 则称这两个顶点是强连通的 \n\n    在无向图当中 如果任意两个顶点都是连通的 那么这个图就被称为连通图 否则就是非连通图\n    在有向图当中 如果任意两个顶点都是相通的 那么这个推就被称为 强连通图 \n    \n    对于n个顶点的无向图G\n        若G是连通图 则最少有n-1条边\n        若G是非连通图，则最多有C_{n-1}^{2}条边 \n    \n    对于n个顶点的有向图G \n    若G是强连通图 则至少有n条边\n\n    子图：在原图的顶点集合和边集合中分别取一些集合生成的图 叫做子图\n        如果子图给原图的全部顶点都拿走了 那么它就叫做原图的**生成子图**\n    \n## 连通分量\n    连通分量：无向图中的极大连通子图 称为连通分量 \n        子图必须连通 且包含尽可能多的顶点和边\n        现实意义：铁路线路图（分为 大陆区域的铁路网，海南岛铁路网 台湾岛铁路网）\n\n    强连通分量： 有向图中极大强连通子图称为有向图的强连通分量\n        子图必须强连通 同时保留尽可能多的边 对于不是连通的就舍弃 保留尽可能多的边 给剩下的单独作为一个强连通子图\n\n## 生成树\n    对于无向图 连通图的生成树是包含图中全部顶点的一个 极小连通子图 一个连通图的生成树可能会有多个\n        对于一个有n个顶点的生成树来说 它会有n-1条边 \n\n## 生成森林\n    对于一个非连通无向图G 我们先求出它的连通分量 然后再对生成出来的连通分量（极大连通子图）进行生成树 这样就构成了 生成森林 \n\n边的权：在一个图中，每条边都可以标上具有某种意义的数值，该数值称为该边的权值\n\n带权图/网：边上带有权值的图被称为权值图，也称为网。\n\n带权路径长度--当图是带权图时，一条路径上所有边的权值之和，称为该路径的带权路径长度 \n\n无向完全图：无向图中任意两个顶点之间都存在边 \n有向完全图：有向图中任意两个顶点之间都存在方向相反的两条弧\n\n稀疏图：边很少的图 反之就是稠密图\n\n树：不存在回路 且连通的无向图 \n    如果树的边数 > 顶点数-1 那么 它就一定会有回路\n\n有向树：只有一个顶点的入度是0 其余的顶点的入度都是1\n\n\n\n\n\n\n\n\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0048",
+      "subject": "数据结构",
+      "number": 48,
+      "code": "48",
+      "title": "图的存储 邻接矩阵发",
+      "normTitle": "图的存储邻接矩阵发",
+      "searchText": "图的存储 邻接矩阵发\n图的存储邻接矩阵发\n48\n48_图的存储_邻接矩阵发.cpp\n#include \"./head.h\"\n#define maxvertexnum 100\ntypedef struct{\n    char vex[maxvertexnum]; //用来存储数据元素\n    int edge[maxvertexnum][maxvertexnum]; //邻接矩阵\n    int vexnum,arcnum //图当前的顶点数和边数\n}mgraph;\n\n/*\n对于无向图\n   第i个节点的度 = 第i行（或第i列）的非零元素的个数 \n\n对于无向图：\n    第i个节点的出度 = 第i行的非零元素的个数 \n    第i个节点的入度 = 第i列的非零元素的个数 \n    第i个节点的第 = 第i行 + 第i列 的非零元素个数之和 \n\n如果是带权图 那么就可以给邻接矩阵当中的数值 从0和1 改成权值 \n那么 这个时候 就需要对 “0值” 进行修改 可以声明一个 int的上限值 表示无穷♾️来代替\n这个方法适用于 非常稠密的图   \n空间复杂度 要看有多少个元素 o(n的平方)  --只和顶点数有关 和 边数 无关 \n无向图 是对称的  可以用压缩矩阵来节约空间 \n指向自己的指针 可以设置成一个0或者是♾️这个指针 \n\n邻接矩阵的性质：\n    如果一个邻接矩阵是a（矩阵元素是0和1） 那么aⁿ的元素a[i][j]等于在a当中从顶点i到顶点j的长度为n的路径的数目\n    进行相乘之后形成的矩阵 就是 从i到j长度为n的条的数目是多少 \n\n\n \n",
+      "files": [
+        {
+          "path": "数据结构/48_图的存储_邻接矩阵发.cpp",
+          "name": "48_图的存储_邻接矩阵发.cpp",
+          "ext": ".cpp",
+          "size": 1307,
+          "content": "#include \"./head.h\"\n#define MaxVertexNum 100\ntypedef struct{\n    char Vex[MaxVertexNum]; //用来存储数据元素\n    int Edge[MaxVertexNum][MaxVertexNum]; //邻接矩阵\n    int vexnum,arcnum //图当前的顶点数和边数\n}MGraph;\n\n/*\n对于无向图\n   第i个节点的度 = 第i行（或第i列）的非零元素的个数 \n\n对于无向图：\n    第i个节点的出度 = 第i行的非零元素的个数 \n    第i个节点的入度 = 第i列的非零元素的个数 \n    第i个节点的第 = 第i行 + 第i列 的非零元素个数之和 \n\n如果是带权图 那么就可以给邻接矩阵当中的数值 从0和1 改成权值 \n那么 这个时候 就需要对 “0值” 进行修改 可以声明一个 int的上限值 表示无穷♾️来代替\n这个方法适用于 非常稠密的图   \n空间复杂度 要看有多少个元素 O(n的平方)  --只和顶点数有关 和 边数 无关 \n无向图 是对称的  可以用压缩矩阵来节约空间 \n指向自己的指针 可以设置成一个0或者是♾️这个指针 \n\n邻接矩阵的性质：\n    如果一个邻接矩阵是A（矩阵元素是0和1） 那么Aⁿ的元素A[i][j]等于在A当中从顶点i到顶点j的长度为n的路径的数目\n    进行相乘之后形成的矩阵 就是 从i到j长度为n的条的数目是多少 \n\n\n \n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0049",
+      "subject": "数据结构",
+      "number": 49,
+      "code": "49",
+      "title": "图的存储 邻接表法",
+      "normTitle": "图的存储邻接表法",
+      "searchText": "图的存储 邻接表法\n图的存储邻接表法\n49\n49_图的存储_邻接表法.cpp\n#include \"./head.h\"\n/*\n图的邻接表法 和树的孩子表示法差不多 \n孩子表示法 ： 顺序存储各个节点，每个节点中保存孩子链表头指针\n\n在无向图当中 边节点的数量是边的两倍 整体的空间复杂度是**节点的数量加上两个边的数量**\n在有向图当中 边界点的数量就是边的数量 每个边指向一个节点 它的时间复杂度是 节点的数量加上边的数量\n*/\n#define maxvertexnum 100\n//边/弧\ntypedef struct arcnode{\n    int adjvex;  //边/弧指向的是哪一个节点\n    struct arcnode *next;  //指向下一条弧的指针 \n    //infotype info;   //边权值\n}arcnode;\n\n//顶点\ntypedef struct vnode {\n    elemtype data; //顶点信息\n    arcnode *first;  //第一条边/弧 \n}vnode,adjlist[maxvertexnum];\n\n//用邻接表存储的图 \ntypedef struct  {\n    adjlist vertuces;\n    int vexnum,arcnum;//存储节点的数量和边的数量 \n}algraph;\n//值得注意的：邻接矩阵：只要去客人了顶点的编号 图的邻接矩阵表示方式是唯一的\n//但是 邻接表的表示方式是不唯一的 \n//邻接表 找有向图的入边 必须遍历整个邻接表 \n//邻接表 无向图中删除边或顶点都不方便 \n//适用于稀疏图和其他\n",
+      "files": [
+        {
+          "path": "数据结构/49_图的存储_邻接表法.cpp",
+          "name": "49_图的存储_邻接表法.cpp",
+          "ext": ".cpp",
+          "size": 1244,
+          "content": "#include \"./head.h\"\n/*\n图的邻接表法 和树的孩子表示法差不多 \n孩子表示法 ： 顺序存储各个节点，每个节点中保存孩子链表头指针\n\n在无向图当中 边节点的数量是边的两倍 整体的空间复杂度是**节点的数量加上两个边的数量**\n在有向图当中 边界点的数量就是边的数量 每个边指向一个节点 它的时间复杂度是 节点的数量加上边的数量\n*/\n#define MaxVertexNum 100\n//边/弧\ntypedef struct ArcNode{\n    int adjvex;  //边/弧指向的是哪一个节点\n    struct ArcNode *next;  //指向下一条弧的指针 \n    //InFoType info;   //边权值\n}ArcNode;\n\n//顶点\ntypedef struct VNode {\n    ElemType data; //顶点信息\n    ArcNode *first;  //第一条边/弧 \n}VNode,AdjList[MaxVertexNum];\n\n//用邻接表存储的图 \ntypedef struct  {\n    AdjList vertuces;\n    int vexnum,arcnum;//存储节点的数量和边的数量 \n}ALGraph;\n//值得注意的：邻接矩阵：只要去客人了顶点的编号 图的邻接矩阵表示方式是唯一的\n//但是 邻接表的表示方式是不唯一的 \n//邻接表 找有向图的入边 必须遍历整个邻接表 \n//邻接表 无向图中删除边或顶点都不方便 \n//适用于稀疏图和其他\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0050",
+      "subject": "数据结构",
+      "number": 50,
+      "code": "50",
+      "title": "图的存储 十字链表和邻接多重表",
+      "normTitle": "图的存储十字链表和邻接多重表",
+      "searchText": "图的存储 十字链表和邻接多重表\n图的存储十字链表和邻接多重表\n50\n50_图的存储_十字链表和邻接多重表.cpp\n//用十字链表来存储有向图\n//用邻接多链表来存储无向图 \n#include \"./head.h\"\n/*\n    十字链表发：\n        结构分为 弧节点 和 顶点节点 \n            弧节点：\n                tailvex弧尾顶点编号 headvex弧头顶点编号 info权值 \n                hlink弧头相同的下一条弧 tlinkh弧尾相同的下一条弧\n            顶点节点：\n                data数据域 firstin该顶点作为弧头的第一条弧 firstout改顶点作为弧尾的第一条弧 \n        这个算法的空间复杂度是边的数量加顶点的数量\n        可以给弧尾类的 和弧头类的 做一个归类 方便查看\n    十字链表法只能来用于存储有向图 \n\n    邻接多重表只能用来存储无向图 \n        结构分为 边节点 和 顶点节点 \n            边节点 \n                边的两个顶点编号 i j 权值 info \n                依附于顶点i的下一条边 ilink 依附于顶点j的下一条边 jlink \n            顶点节点\n                数据域data 与该节点相连的第一条边firstedge \n        这个算法的空间复杂度是边的数量加顶点的数量 \n        \n    邻接矩阵 邻接表 十字链表 邻接多重表 当中只有邻接矩阵的表示方式是唯一的\n    考研考的主要还是前两种 也就是 邻接矩阵和邻接表法\n*/\n",
+      "files": [
+        {
+          "path": "数据结构/50_图的存储_十字链表和邻接多重表.cpp",
+          "name": "50_图的存储_十字链表和邻接多重表.cpp",
+          "ext": ".cpp",
+          "size": 1345,
+          "content": "//用十字链表来存储有向图\n//用邻接多链表来存储无向图 \n#include \"./head.h\"\n/*\n    十字链表发：\n        结构分为 弧节点 和 顶点节点 \n            弧节点：\n                tailvex弧尾顶点编号 headvex弧头顶点编号 info权值 \n                hlink弧头相同的下一条弧 tlinkh弧尾相同的下一条弧\n            顶点节点：\n                data数据域 firstin该顶点作为弧头的第一条弧 firstout改顶点作为弧尾的第一条弧 \n        这个算法的空间复杂度是边的数量加顶点的数量\n        可以给弧尾类的 和弧头类的 做一个归类 方便查看\n    十字链表法只能来用于存储有向图 \n\n    邻接多重表只能用来存储无向图 \n        结构分为 边节点 和 顶点节点 \n            边节点 \n                边的两个顶点编号 i j 权值 info \n                依附于顶点i的下一条边 iLink 依附于顶点j的下一条边 jlink \n            顶点节点\n                数据域data 与该节点相连的第一条边firstedge \n        这个算法的空间复杂度是边的数量加顶点的数量 \n        \n    邻接矩阵 邻接表 十字链表 邻接多重表 当中只有邻接矩阵的表示方式是唯一的\n    考研考的主要还是前两种 也就是 邻接矩阵和邻接表法\n*/\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0051",
+      "subject": "数据结构",
+      "number": 51,
+      "code": "51",
+      "title": "图的基本操作",
+      "normTitle": "图的基本操作",
+      "searchText": "图的基本操作\n图的基本操作\n51\n51_图的基本操作.cpp\n#include \"./head.h\"\n/*\n    图的基本操作\nadjacent(g,x,y) 判断图g是否存在边<x,y>或(x,y)\n        邻接矩阵的时间复杂度是o(1) 邻接表的时间复杂度最好是o(1) 最坏是o(n)\nneighbors(g,x): 列出图g中与节点x邻接的边\n        对于无向图：\n            邻接矩阵的时间复杂度是o(v(边的数量)) 邻接表的时间复杂度是o(1)~o(v(边的数量))\n        对于有向图 \n            邻接矩阵的时间复杂度是o(v(边的数量)) \n                邻接表 对于出边是o(1)~o(v(边的数量)) 对于入边是o(e(顶点的数量))\ninsertvertex(g,x) 在图g中插入顶点x \n        对于无向图和有向图都是一样的 并且对于邻接表和邻接矩阵也都是一样的 时间复杂度都是o(1)\n            邻接矩阵：只需要在表中添加一行和一列 并且数值都设为0\n            邻接表 在最后添加一个x顶点\n deletevertex(g,x) 从图g中删除顶点x\n        对于无向图：\n            邻接矩阵 在设计之初可以设计一个bool类型的变量 来表示当前的这个节点是否存在 给那个节点的bool改成0 然后给x那一行和那一列的数值全部变成0 所以时间复杂度是o(v(边的数量))\n            如果不设置bool类型变量 那么就会出现 删除一个节点要移动 整个列表当中除了x*x以外的所有的节点 那么时间复杂度很大 所以被舍弃 \n            邻接表：首先删除x那一项 然后开始遍历剩下的所有的节点的边的情况 所以 最坏的时间复杂度就是o(e(所有的边的数量)) 最好的时间复杂度是o(1)\n        对于有向图：\n            邻接矩阵：和无向图删除邻接矩阵是相同的\n            邻接表：\n                对于入边：需要依次进行遍历情况和无向图的删除邻接表是相同的时间复杂度是o(e(边的数量))\n                对于出边：只需要删除x的所有的后继节点 最坏的时间复杂度是o(v(节点的数量))\naddedge(g,x,y) ：若无向边(x,y)或者有向边<x,y>不存在，则向图g中添加该边\nremoveedge(g,x,y) 所无向边(x,y)或者有向边<x,y>存在，则从图g中删除该边 \n        对于无向图\n            邻接矩阵 直接给xy的数值改成1 所以时间复杂度是o(1)\n            邻接表 要给x，y后面分别增加一个y，x节点 所以时间复杂度是o(1)（给节点添加到表头） 但是还有一种可能就是给节点添加到了表尾 那么时间复杂度就是o(v(所有的节点的数量))\n        对于无向图 均和无向图类似 \nfirstneighbor(g,x) 求图中顶点x的第一个邻接点，若有则返回顶点号，若x没有邻接点或图中不存在x，则返回-1 \n        对于无向图\n            邻接矩阵 进行横向扫描 扫描到第一个1 就是 所以时间复杂度是o(1)~o(v(节点的数量))\n            邻接表 直接找到那个顶点的表头后面的第一个子节点 就是第一个节点 时间复杂度是o(1)\n        对于有向图\n            邻接矩阵 找出边就找行的第一个1 找入边就找列的第一个1 \n            邻接表 \n                如果是找出边 那么就和无向图一样 时间复杂度是o(1) \n                如果是找入边 那么就需要一个挨一个进行遍历 时间复杂度是o(1)~o(e(边的数量))\n                注意：主要还是找出边的操作\nnextneighbor(g,x,y) 假设图g中顶点y是顶点x的一个邻接点 返回除x以外顶点x的下一个邻接点的顶点号，若y是x的最后一个邻接点，则返回-1\n        对于无向图\n             邻接矩阵 和上面的过程基本一样 就是寻找y后面的那个1\n             邻接表 和上面的同样类似\nget_edge_value(g,x,y) 获取图g中边(x,y)或<x,y>对应的权值     \nset_edge_value(g,x,y,v) 设置图g中边(x,y)或<x,y>对应的权值v。\n        邻接矩阵的时间复杂度是o(1) 邻接表的时间复杂度最好是o(1) 最坏是o(n)\n        和adjacent(g,x,y) 判断图g是否存在边<x,y>或(x,y) 是相同的 \n*/\n",
+      "files": [
+        {
+          "path": "数据结构/51_图的基本操作.cpp",
+          "name": "51_图的基本操作.cpp",
+          "ext": ".cpp",
+          "size": 4056,
+          "content": "#include \"./head.h\"\n/*\n    图的基本操作\nAdjacent(G,x,y) 判断图G是否存在边<x,y>或(x,y)\n        邻接矩阵的时间复杂度是O(1) 邻接表的时间复杂度最好是O(1) 最坏是O(n)\nNeighbors(G,x): 列出图G中与节点x邻接的边\n        对于无向图：\n            邻接矩阵的时间复杂度是O(V(边的数量)) 邻接表的时间复杂度是O(1)~O(V(边的数量))\n        对于有向图 \n            邻接矩阵的时间复杂度是O(V(边的数量)) \n                邻接表 对于出边是O(1)~O(V(边的数量)) 对于入边是O(E(顶点的数量))\nInsertVertex(G,x) 在图G中插入顶点x \n        对于无向图和有向图都是一样的 并且对于邻接表和邻接矩阵也都是一样的 时间复杂度都是O(1)\n            邻接矩阵：只需要在表中添加一行和一列 并且数值都设为0\n            邻接表 在最后添加一个x顶点\n DeleteVertex(G,x) 从图G中删除顶点x\n        对于无向图：\n            邻接矩阵 在设计之初可以设计一个bool类型的变量 来表示当前的这个节点是否存在 给那个节点的bool改成0 然后给x那一行和那一列的数值全部变成0 所以时间复杂度是O(V(边的数量))\n            如果不设置bool类型变量 那么就会出现 删除一个节点要移动 整个列表当中除了x*x以外的所有的节点 那么时间复杂度很大 所以被舍弃 \n            邻接表：首先删除x那一项 然后开始遍历剩下的所有的节点的边的情况 所以 最坏的时间复杂度就是O(E(所有的边的数量)) 最好的时间复杂度是O(1)\n        对于有向图：\n            邻接矩阵：和无向图删除邻接矩阵是相同的\n            邻接表：\n                对于入边：需要依次进行遍历情况和无向图的删除邻接表是相同的时间复杂度是O(E(边的数量))\n                对于出边：只需要删除x的所有的后继节点 最坏的时间复杂度是O(V(节点的数量))\nAddEdge(G,x,y) ：若无向边(x,y)或者有向边<x,y>不存在，则向图G中添加该边\nRemoveEdge(G,x,y) 所无向边(x,y)或者有向边<x,y>存在，则从图G中删除该边 \n        对于无向图\n            邻接矩阵 直接给xy的数值改成1 所以时间复杂度是O(1)\n            邻接表 要给x，y后面分别增加一个y，x节点 所以时间复杂度是O(1)（给节点添加到表头） 但是还有一种可能就是给节点添加到了表尾 那么时间复杂度就是O(V(所有的节点的数量))\n        对于无向图 均和无向图类似 \nFirstNeighbor(G,x) 求图中顶点x的第一个邻接点，若有则返回顶点号，若x没有邻接点或图中不存在x，则返回-1 \n        对于无向图\n            邻接矩阵 进行横向扫描 扫描到第一个1 就是 所以时间复杂度是O(1)~O(V(节点的数量))\n            邻接表 直接找到那个顶点的表头后面的第一个子节点 就是第一个节点 时间复杂度是O(1)\n        对于有向图\n            邻接矩阵 找出边就找行的第一个1 找入边就找列的第一个1 \n            邻接表 \n                如果是找出边 那么就和无向图一样 时间复杂度是O(1) \n                如果是找入边 那么就需要一个挨一个进行遍历 时间复杂度是O(1)~O(E(边的数量))\n                注意：主要还是找出边的操作\nNextNeighbor(G,x,y) 假设图G中顶点y是顶点x的一个邻接点 返回除x以外顶点x的下一个邻接点的顶点号，若y是x的最后一个邻接点，则返回-1\n        对于无向图\n             邻接矩阵 和上面的过程基本一样 就是寻找y后面的那个1\n             邻接表 和上面的同样类似\nGet_edge_value(G,x,y) 获取图G中边(x,y)或<x,y>对应的权值     \nSet_edge_value(G,x,y,v) 设置图G中边(x,y)或<x,y>对应的权值v。\n        邻接矩阵的时间复杂度是O(1) 邻接表的时间复杂度最好是O(1) 最坏是O(n)\n        和Adjacent(G,x,y) 判断图G是否存在边<x,y>或(x,y) 是相同的 \n*/\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0052",
+      "subject": "数据结构",
+      "number": 52,
+      "code": "52",
+      "title": "图的广度优先遍历",
+      "normTitle": "图的广度优先遍历",
+      "searchText": "图的广度优先遍历\n图的广度优先遍历\n52\n52_图的广度优先遍历.cpp\n#include \"./head.h\"\n/*\n图的广度优先遍历：\n    1，找到一个顶点相邻进的所有的节点\n    2，标记哪些顶点被访问过\n    3，需要一个辅助队列\n有下面这两个图的基本操作就可以实现\n    firstneighbor(g,x) 求图中顶点x的第一个邻接点，若有则返回顶点号，若x没有邻接点或图中不存在x，则返回-1\n    nextneighbor(g,x,y) 假设图g中顶点y是顶点x的一个邻接点 返回除x以外顶点x的下一个邻接点的顶点号，若y是x的最后一个邻接点，则返回-1\n*/\n#define max_vertex_num 100\ntypedef struct graph;\nbool visited[max_vertex_num]; //访问标记数组\n                              //在全局变量当中的声明 bool类型默认就是false\nvoid bfs(graph g,int v)  //从顶点v出发 广度优先遍历图g \n{\n    visit(v); //访问初始节点v\n    visited[v] = true; //对v做已访问标记 \n    enqueue(q,v);\n    while (!isempty(q)) {\n        dequeue(q,v)  //顶点v出列 \n        for (w=firstneighbor(g,v),w>=0;w=nextneighbor(g,v,w)) {\n            //检测v所有邻接点\n            if (!visited[w]) { //w为v尚未访问的邻接顶点 \n                visit(w); //访问顶点w \n                visited[w] = true;\n                enqueue(q,w); //顶点w入队列 \n                \n            }//if \n        }//for \n    }//while \n}\n//上面的算法存在问题 就是当图是不连通的时候 不能实现图的完全访问 所以是失败的\n//所以修改方法也很简单 就是 增加一次 bfs之后 的检查 看看序列是不是都是true 如果不是 那么就继续执行bfs \nvoid bfstraverse(graph g){\n    for(i=0;i<g.vexnux;++i)\n        visited[i] = false;  //访问标记数组初始化 \n    initqueue(q); //初始化辅助队列q;\n    for(i=0;i<g.vexnux;++i) //这里是从0开始存储的 如果是从1开始存储 那么就改成1\n        if (!visited[i] {\n            bfs(g,i);\n        }\n}\n/*\n邻接矩阵存储的图\n    访问v个顶点需要o(v)的时间 \n    查找每个顶点的邻接点都需要o(v)的时间 而总共有v个顶点\n    所以时间复杂度 = o(v + v的平方) = o(v的平方)\n\n邻接表存储的图：\n访问v个节点需要o(v)的时间 \n查找每个节点共需要o(e)的时间 如果是无向图 那么就可以表示成 o(2e)\n所以时间复杂度是o(v+e)\n*/\n\n\n\n\n\n\n\n\n\n",
+      "files": [
+        {
+          "path": "数据结构/52_图的广度优先遍历.cpp",
+          "name": "52_图的广度优先遍历.cpp",
+          "ext": ".cpp",
+          "size": 2334,
+          "content": "#include \"./head.h\"\n/*\n图的广度优先遍历：\n    1，找到一个顶点相邻进的所有的节点\n    2，标记哪些顶点被访问过\n    3，需要一个辅助队列\n有下面这两个图的基本操作就可以实现\n    FirstNeighbor(G,x) 求图中顶点x的第一个邻接点，若有则返回顶点号，若x没有邻接点或图中不存在x，则返回-1\n    NextNeighbor(G,x,y) 假设图G中顶点y是顶点x的一个邻接点 返回除x以外顶点x的下一个邻接点的顶点号，若y是x的最后一个邻接点，则返回-1\n*/\n#define MAX_VERTEX_NUM 100\ntypedef struct Graph;\nbool visited[MAX_VERTEX_NUM]; //访问标记数组\n                              //在全局变量当中的声明 bool类型默认就是false\nvoid BFS(Graph G,int v)  //从顶点v出发 广度优先遍历图G \n{\n    visit(v); //访问初始节点v\n    visited[V] = true; //对v做已访问标记 \n    Enqueue(Q,v);\n    while (!isEmpty(Q)) {\n        Dequeue(Q,v)  //顶点v出列 \n        for (w=FirstNeighbor(G,v),w>=0;w=NextNeighbor(G,v,w)) {\n            //检测v所有邻接点\n            if (!visited[w]) { //w为v尚未访问的邻接顶点 \n                visit(w); //访问顶点w \n                visited[w] = true;\n                Enqueue(Q,w); //顶点w入队列 \n                \n            }//if \n        }//for \n    }//while \n}\n//上面的算法存在问题 就是当图是不连通的时候 不能实现图的完全访问 所以是失败的\n//所以修改方法也很简单 就是 增加一次 BFS之后 的检查 看看序列是不是都是true 如果不是 那么就继续执行BFS \nvoid BFSTraverse(Graph G){\n    for(i=0;i<G.vexnux;++i)\n        visited[i] = FALSE;  //访问标记数组初始化 \n    InitQueue(Q); //初始化辅助队列Q;\n    for(i=0;i<G.vexnux;++i) //这里是从0开始存储的 如果是从1开始存储 那么就改成1\n        if (!visited[i] {\n            BFS(G,i);\n        }\n}\n/*\n邻接矩阵存储的图\n    访问V个顶点需要O(V)的时间 \n    查找每个顶点的邻接点都需要O(V)的时间 而总共有V个顶点\n    所以时间复杂度 = O(V + V的平方) = O(V的平方)\n\n邻接表存储的图：\n访问V个节点需要O(V)的时间 \n查找每个节点共需要O(E)的时间 如果是无向图 那么就可以表示成 O(2E)\n所以时间复杂度是O(V+E)\n*/\n\n\n\n\n\n\n\n\n\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0053",
+      "subject": "数据结构",
+      "number": 53,
+      "code": "53",
+      "title": "图的深度优先遍历",
+      "normTitle": "图的深度优先遍历",
+      "searchText": "图的深度优先遍历\n图的深度优先遍历\n53\n53图的深度优先遍历.cpp\n#include \"./head.h\"\n//思想：参考树的深度优先遍历 在程序中跑出来一个“程序栈”\n//给树当中的什么左孩子 右孩子 直接改变成 它的下一个节点 利用下面两个函数进行操作\n\n//firstneighbor(g,x) 求图中顶点x的第一个邻接点，若有则返回顶点号，若x没有邻接点或图中不存在x，则返回-1 \n//nextneighbor(g,x,y) 假设图g中顶点y是顶点x的一个邻接点 返回除x以外顶点x的下一个邻接点的顶点号，若y是x的最后一个邻接点，则返回-1\n#define max_vertux_num 100\nbool visited[max_vertux_num];\nvoid dfs(graph g,int v){\n    visit(v);\n    visited[v] = true;\n    for(w = firstneighbor(g,v);w>=0;w = nextneighbor(g,v,w)){\n        if(!visited[w]){\n            dfs(g,w);\n        }\n    }\n}\n//深度优先遍历 本质是创建一个函数调用栈 \n//如果发现 这个邻接的顶点 它还连接着其他的顶点 那么 就在栈上继续往上添加 \n//那么到尽头就往回退 一直到回到原点 那么就切换方向 去另一边\n//这个深度优先遍历和广度优先遍历的区别就是\n//深度优先遍历 可以看成一根一根的 一次先吃完第一根 一次先吃完第二跟 \n//广度优先遍历 可以看成是共同的 一起的往前推 所以他需要借助 队列去完成\n\n//图的深度遍历 和 树的先跟遍历差不多\n/*void preorder(treenode *r){\n    if (r!=null) {\n        visit(r);\n        while (r还有下一个子树t) {\n            preorder(t)\n        }\n    }\n}\n*/\nvoid dfstraverse(graph g){\n    for(v=0;v<g.vexnum;++v){\n        visited[v] = false; //初始化已访问标记数据\n    }\n    for(v=0;v<g.vexnum;++v){  //这个代码是从0开始遍历的 根据实际的存储情况来修改 \n        if (!visited[v]) {\n            dfs(g,v);\n        }\n    }\n}\n//空间复杂度：来自函数调用栈，最坏情况，递归深度o(v) 最好情况是 o(1)\n\n/*\n时间复杂度 = 访问各个节点所需的时间 ➕ 探索各条边所系的时间 \n\n邻接矩阵存储的图 \n访问v个顶点需要o(v)的时间 \n查找每个顶点的邻接点都需要o(v)的时间，而总共有v个顶点\n时间复杂度是 (v的平方)\n\n邻接表存储的图 \n访问v个顶点需要o(v)的时间\n查找各个顶点的邻接点共需要o(e)的时间\n时间复杂度 = o(v+e)\n\n对无向图进行bfs/dfs遍历，调用bfs/dfs函数的次数 = 连通分量数（有的闭环的数量）\n对于连通图 只需要调用一次bfs/dfs \n\n对于有向图 进行bfs和dfs遍历 \n调用bfs/dfs函数的次数要具体问题具体分析\n若起始顶点到其他顶点都有路径 则只需要调用一次bfs/dfs函数 \n\n对于强连通图 从任意一个节点出发都只需要调用一个bfs/dfs\n\n*/\n\n",
+      "files": [
+        {
+          "path": "数据结构/53图的深度优先遍历.cpp",
+          "name": "53图的深度优先遍历.cpp",
+          "ext": ".cpp",
+          "size": 2729,
+          "content": "#include \"./head.h\"\n//思想：参考树的深度优先遍历 在程序中跑出来一个“程序栈”\n//给树当中的什么左孩子 右孩子 直接改变成 它的下一个节点 利用下面两个函数进行操作\n\n//FirstNeighbor(G,x) 求图中顶点x的第一个邻接点，若有则返回顶点号，若x没有邻接点或图中不存在x，则返回-1 \n//NextNeighbor(G,x,y) 假设图G中顶点y是顶点x的一个邻接点 返回除x以外顶点x的下一个邻接点的顶点号，若y是x的最后一个邻接点，则返回-1\n#define MAX_VERTUX_NUM 100\nbool visited[MAX_VERTUX_NUM];\nvoid DFS(Graph G,int v){\n    visit(v);\n    visited[v] = true;\n    for(w = FirstNeighbor(G,v);w>=0;w = NextNeighbor(G,v,w)){\n        if(!visited[w]){\n            DFS(G,w);\n        }\n    }\n}\n//深度优先遍历 本质是创建一个函数调用栈 \n//如果发现 这个邻接的顶点 它还连接着其他的顶点 那么 就在栈上继续往上添加 \n//那么到尽头就往回退 一直到回到原点 那么就切换方向 去另一边\n//这个深度优先遍历和广度优先遍历的区别就是\n//深度优先遍历 可以看成一根一根的 一次先吃完第一根 一次先吃完第二跟 \n//广度优先遍历 可以看成是共同的 一起的往前推 所以他需要借助 队列去完成\n\n//图的深度遍历 和 树的先跟遍历差不多\n/*void PreOrder(TreeNode *R){\n    if (R!=NULL) {\n        visit(R);\n        while (R还有下一个子树T) {\n            PreOrder(T)\n        }\n    }\n}\n*/\nvoid DFSTraverse(Graph G){\n    for(v=0;v<G.vexnum;++v){\n        visited[v] = false; //初始化已访问标记数据\n    }\n    for(v=0;v<G.vexnum;++v){  //这个代码是从0开始遍历的 根据实际的存储情况来修改 \n        if (!visited[v]) {\n            DFS(G,v);\n        }\n    }\n}\n//空间复杂度：来自函数调用栈，最坏情况，递归深度O(V) 最好情况是 O(1)\n\n/*\n时间复杂度 = 访问各个节点所需的时间 ➕ 探索各条边所系的时间 \n\n邻接矩阵存储的图 \n访问V个顶点需要O(V)的时间 \n查找每个顶点的邻接点都需要O(V)的时间，而总共有V个顶点\n时间复杂度是 (V的平方)\n\n邻接表存储的图 \n访问V个顶点需要O(V)的时间\n查找各个顶点的邻接点共需要O(E)的时间\n时间复杂度 = O(V+E)\n\n对无向图进行BFS/DFS遍历，调用BFS/DFS函数的次数 = 连通分量数（有的闭环的数量）\n对于连通图 只需要调用一次BFS/DFS \n\n对于有向图 进行BFS和DFS遍历 \n调用BFS/DFS函数的次数要具体问题具体分析\n若起始顶点到其他顶点都有路径 则只需要调用一次BFS/DFS函数 \n\n对于强连通图 从任意一个节点出发都只需要调用一个BFS/DFS\n\n*/\n\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0054",
+      "subject": "数据结构",
+      "number": 54,
+      "code": "54",
+      "title": "最小生成数",
+      "normTitle": "最小生成数",
+      "searchText": "最小生成数\n最小生成数\n54\n54最小生成数.cpp\n#include \"./head.h\"\n/*\n最小生成树\n    最小生成树的概念 \n    对于一个带权连通无向图，生成树不同。每棵树的权值（即树中所有边上的权值之和）也可能不同 设r为g的所有生成数的集合，\n    若t为r中边的权值之和最小的生成数。则t称为g的最小生成树 \n        \n        最小生成树可能有多个，但边的权值之和总是唯一并且最小的\n        最小生成数的边数 = 顶点数 - 1 砍掉一条则不连通 增加一条边则后出现回路\n\n        如果一个连通图本身就是一棵树，则其最小生成数就是它本身\n        只有连通图才有生成树，非连通图只有生成森林\n    prim算法(普利姆)\n        从某一个顶点开始构建生成树\n        每次将代价最小的心顶点纳入生成树，直到所有顶点都纳入为止\n        时间复杂度:o(v的平方) 适用于边稠密图\n        实现思想：\n            要准备两个数组 一个用来标记各个节点是否已经加入树(isjoin[])  一个用来表示各个节点加入数的最低代价(lowcost[])\n            isjoin[] 当中存储true和false来表示当前是否已经连接\n            lowcost[] 当中存储目前的isjoin[]的状态对应的 其他的没有链接的顶点的权值(给已经链接的权值设置成一个标志 例如无限大)\n            第一步对isjoin[]这个函数进行一个最初的赋值 给指定的节点一个true值(最开始的时候全部都是false)\n            第二步 根据isjoin[]这个函数的状态 分析这个树当中的各个节点的权值是多少 如果有节点目前的情况是无法链接的 那么就设置成为无限大\n            第三步 选择lowcost[]当中权值最小的 并且修改 isjoin[] 把新添加的节点的数值改成true\n            第四步 检查全新加入的节点 和其他的没有加入的点的连接情况 如果说心加入的节点和迄今为止没有被添加的节点之间有比当前的lowcost[]当中更小的\n            那么就替换lowcost[]当中是数值 \n            第五步 重复 二三四 \n            一共要进行v-1轮的“添加新节点” 每次添加新节点 都需要重新遍历 lowcost[] 那么lowcost当中有v个数据\n            所以 时间复杂度就是 o(v的平方)\n    kruskal算法(克鲁斯卡尔)\n        每次选择一条权值最小的边 使这条边的两头相通(如果已经连通的就不选择) 直到所有的节点都连通\n        时间复杂度:o(elog2(e))          适用于边稀疏图 \n        实现思想：\n            要准备一个含有三项的类\n            分别存储 权值，顶点1 顶点2 并且按照权值进行排序 \n            利用并查集 存储各个节点 \n            从权值最小的开始 检查两个顶点 顶点1 和顶点2 \n            如果顶点1个顶点2 不是属于同一个集合 那么就 给他们归并\n            一直按照权值升序排序的顺序 逐个执行 一直到 给所有的全部执行完 \n        一共需要执行e轮 每轮判断两个顶点是否属于同一集合，需要o(log2(e)) 所以时间复杂度是o(elog2(e)):\n*/\n",
+      "files": [
+        {
+          "path": "数据结构/54最小生成数.cpp",
+          "name": "54最小生成数.cpp",
+          "ext": ".cpp",
+          "size": 3171,
+          "content": "#include \"./head.h\"\n/*\n最小生成树\n    最小生成树的概念 \n    对于一个带权连通无向图，生成树不同。每棵树的权值（即树中所有边上的权值之和）也可能不同 设R为G的所有生成数的集合，\n    若T为R中边的权值之和最小的生成数。则T称为G的最小生成树 \n        \n        最小生成树可能有多个，但边的权值之和总是唯一并且最小的\n        最小生成数的边数 = 顶点数 - 1 砍掉一条则不连通 增加一条边则后出现回路\n\n        如果一个连通图本身就是一棵树，则其最小生成数就是它本身\n        只有连通图才有生成树，非连通图只有生成森林\n    Prim算法(普利姆)\n        从某一个顶点开始构建生成树\n        每次将代价最小的心顶点纳入生成树，直到所有顶点都纳入为止\n        时间复杂度:O(V的平方) 适用于边稠密图\n        实现思想：\n            要准备两个数组 一个用来标记各个节点是否已经加入树(isJoin[])  一个用来表示各个节点加入数的最低代价(lowCost[])\n            isJoin[] 当中存储true和false来表示当前是否已经连接\n            lowCost[] 当中存储目前的isJoin[]的状态对应的 其他的没有链接的顶点的权值(给已经链接的权值设置成一个标志 例如无限大)\n            第一步对isJoin[]这个函数进行一个最初的赋值 给指定的节点一个true值(最开始的时候全部都是false)\n            第二步 根据isJoin[]这个函数的状态 分析这个树当中的各个节点的权值是多少 如果有节点目前的情况是无法链接的 那么就设置成为无限大\n            第三步 选择lowCost[]当中权值最小的 并且修改 isJoin[] 把新添加的节点的数值改成true\n            第四步 检查全新加入的节点 和其他的没有加入的点的连接情况 如果说心加入的节点和迄今为止没有被添加的节点之间有比当前的lowCost[]当中更小的\n            那么就替换lowCost[]当中是数值 \n            第五步 重复 二三四 \n            一共要进行V-1轮的“添加新节点” 每次添加新节点 都需要重新遍历 lowCost[] 那么lowCost当中有V个数据\n            所以 时间复杂度就是 O(V的平方)\n    kruskal算法(克鲁斯卡尔)\n        每次选择一条权值最小的边 使这条边的两头相通(如果已经连通的就不选择) 直到所有的节点都连通\n        时间复杂度:O(Elog2(E))          适用于边稀疏图 \n        实现思想：\n            要准备一个含有三项的类\n            分别存储 权值，顶点1 顶点2 并且按照权值进行排序 \n            利用并查集 存储各个节点 \n            从权值最小的开始 检查两个顶点 顶点1 和顶点2 \n            如果顶点1个顶点2 不是属于同一个集合 那么就 给他们归并\n            一直按照权值升序排序的顺序 逐个执行 一直到 给所有的全部执行完 \n        一共需要执行E轮 每轮判断两个顶点是否属于同一集合，需要O(log2(E)) 所以时间复杂度是O(Elog2(E)):\n*/\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0055",
+      "subject": "数据结构",
+      "number": 55,
+      "code": "55",
+      "title": "最短路径问题 BFS算法",
+      "normTitle": "最短路径问题bfs算法",
+      "searchText": "最短路径问题 bfs算法\n最短路径问题bfs算法\n55\n55_最短路径问题_bfs算法.cpp\n#include \"./head.h\"\n/*\n最短路径问题：\n    单源最短路径\n        bfs算法(无权图)\n        dijkstra算法(带权图，无权图)\n    各顶点间的最短路径\n        floyd算法(带权图，无权图)\n*/\n//广度有限算法的单源最短路径\nvoid bfs_min_distance(graph g,int u){\n    //d[i]表示从u到i的最短路径\n    for(i=0;i<g.vexnum;++i){\n        d[i] = inf;  //初始化路径长度\n        path[i] = -1;  //最短路径从哪个顶点过来\n    }\n    d[u] = 0;\n    visited[u] = true;\n    enqueue(q,u);\n    while (!isempty(q)) { //bfs算法主过程\n        dequeue(q,u);     //队头元素u出队\n        for(w=firstneighbor(g,u);w>=0;w=nextneighbor(g,u,w))\n            if (!visited[w]) {    //w为u的尚未访问的邻接顶点\n                d[w] = d[u] +1;    //路径的长度加1\n                path[w] = u;       //最短路径应该是从u到w\n                visited[w] = ture;  //设为已访问标记\n                enqueue(q,w);       //顶点w入队\n            }\n    }\n}\n",
+      "files": [
+        {
+          "path": "数据结构/55_最短路径问题_BFS算法.cpp",
+          "name": "55_最短路径问题_BFS算法.cpp",
+          "ext": ".cpp",
+          "size": 1021,
+          "content": "#include \"./head.h\"\n/*\n最短路径问题：\n    单源最短路径\n        BFS算法(无权图)\n        Dijkstra算法(带权图，无权图)\n    各顶点间的最短路径\n        Floyd算法(带权图，无权图)\n*/\n//广度有限算法的单源最短路径\nvoid BFS_MIN_Distance(Graph G,int u){\n    //d[i]表示从u到i的最短路径\n    for(i=0;i<G.vexnum;++i){\n        d[i] = INF;  //初始化路径长度\n        path[i] = -1;  //最短路径从哪个顶点过来\n    }\n    d[u] = 0;\n    visited[u] = true;\n    Enqueue(Q,u);\n    while (!isEmpty(Q)) { //BFS算法主过程\n        Dequeue(Q,u);     //队头元素u出队\n        for(w=FirstNeighbor(G,u);w>=0;w=NextNeighbor(G,u,w))\n            if (!visited[w]) {    //w为u的尚未访问的邻接顶点\n                d[w] = d[u] +1;    //路径的长度加1\n                path[w] = u;       //最短路径应该是从u到w\n                visited[w] = ture;  //设为已访问标记\n                Enqueue(Q,w);       //顶点w入队\n            }\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0056",
+      "subject": "数据结构",
+      "number": 56,
+      "code": "56",
+      "title": "最短路径问题 Dijkstra算法",
+      "normTitle": "最短路径问题dijkstra算法",
+      "searchText": "最短路径问题 dijkstra算法\n最短路径问题dijkstra算法\n56\n56_最短路径问题_dijkstra算法.cpp\n#include \"./head.h\"\n/*\n    艾兹格·w·迪杰斯特拉\n    1972年图灵奖得主\n        提出了goto有害理论 -- 操作系统，虚拟存储技术\n        信号量机制pv原语 -- 操作系统，进程同步\n        银行家算法 -- 操作系统 死锁\n        解决哲学家进餐问题 -- 操作系统，死锁\n        dijkstra最短路径算法--数据结构大题，小题\n*/\n/*\n    这个算法很像最小生成树当中的普利姆算法 基本的实现思想都是一样的\n\n    需要准备三个数组 \n        final[] 标记各个节点是否已经找到最短路径 \n        dist[] 最短路径长度 \n        path[] 路径上的前驱 \n    实现方法：\n        \n        第一步 先规定一个起始点 给他的final[]设置成为true 初始化dist[] 也就是找到和他相连的节点的权值 \n        \n        第二部 看final[]当中剩下几个节点 然后在dist[]当中找到 剩下的几个节点 当中的最小的值 然后在final当中赋值为true\n        \n        第三步 因为新添加了一个节点 所以和其他的顶点的链接的权值就有变化 对比dist[]当中的值 如果比dist[]当中的小 就替换 \n        \n        第四步 在path数组中 标记 当前的节点被选中是因为 它所用的 dist[]是谁提供的 输入编号\n        \n        第五步 重复 二三四 一直到只剩下最后一个节点  运行结束\n\n        所以像找目标的节点和初始节点的路径 就可以 按照最后的path[]来“从后往前推” 然后依次相加 最后的就是带权值 \n\n        时间复杂度是o(v的平方) ： 一共要执行n-1轮每轮都要进行 n轮的检查(看谁是最小的) 和 更新节点之后的替换(要n个逐个对比) 所以是n*(n+n) = n的平方 \n        dijkstra算法 不适用于带权有负值的情况 不然可能会失效 会直接跳过那个负值的\n*/\n",
+      "files": [
+        {
+          "path": "数据结构/56_最短路径问题_Dijkstra算法.cpp",
+          "name": "56_最短路径问题_Dijkstra算法.cpp",
+          "ext": ".cpp",
+          "size": 1884,
+          "content": "#include \"./head.h\"\n/*\n    艾兹格·W·迪杰斯特拉\n    1972年图灵奖得主\n        提出了goto有害理论 -- 操作系统，虚拟存储技术\n        信号量机制PV原语 -- 操作系统，进程同步\n        银行家算法 -- 操作系统 死锁\n        解决哲学家进餐问题 -- 操作系统，死锁\n        Dijkstra最短路径算法--数据结构大题，小题\n*/\n/*\n    这个算法很像最小生成树当中的普利姆算法 基本的实现思想都是一样的\n\n    需要准备三个数组 \n        final[] 标记各个节点是否已经找到最短路径 \n        dist[] 最短路径长度 \n        path[] 路径上的前驱 \n    实现方法：\n        \n        第一步 先规定一个起始点 给他的final[]设置成为true 初始化dist[] 也就是找到和他相连的节点的权值 \n        \n        第二部 看final[]当中剩下几个节点 然后在dist[]当中找到 剩下的几个节点 当中的最小的值 然后在final当中赋值为true\n        \n        第三步 因为新添加了一个节点 所以和其他的顶点的链接的权值就有变化 对比dist[]当中的值 如果比dist[]当中的小 就替换 \n        \n        第四步 在path数组中 标记 当前的节点被选中是因为 它所用的 dist[]是谁提供的 输入编号\n        \n        第五步 重复 二三四 一直到只剩下最后一个节点  运行结束\n\n        所以像找目标的节点和初始节点的路径 就可以 按照最后的path[]来“从后往前推” 然后依次相加 最后的就是带权值 \n\n        时间复杂度是O(V的平方) ： 一共要执行n-1轮每轮都要进行 n轮的检查(看谁是最小的) 和 更新节点之后的替换(要n个逐个对比) 所以是n*(n+n) = n的平方 \n        Dijkstra算法 不适用于带权有负值的情况 不然可能会失效 会直接跳过那个负值的\n*/\n"
+        }
+      ]
+    },
+    {
+      "id": "数据结构::0057",
+      "subject": "数据结构",
+      "number": 57,
+      "code": "57",
+      "title": "最短路径问题 floyd算法",
+      "normTitle": "最短路径问题floyd算法",
+      "searchText": "最短路径问题 floyd算法\n最短路径问题floyd算法\n57\n57_最短路径问题_floyd算法.md\n# 罗伯特·弗洛伊德 \n    1978年图灵奖得主 \n    发明了 floyed算法 堆排序算法\n\n# floyed算法：求出每一对顶点之间的最短路径 \n\n## 使用***动态规划思想*** 将问题的求解分为多个阶段\n\n### 动态规划：\n- 对于n个顶点的图g，对任意一对顶点vi->vj之间的最短路径可以分为如下几个阶段：\n- #初始：不允许在其他顶点中转，最短路径是？\n- #0：若允许在v0中转，最短路径是？\n- #1：若允许在v0,v1中转，最短路径是？\n- #2：若允许在v0,v1,v2 ... vn-1中转，最短路径是？\n\n做法：用两个列表 \n    一个a列表 用来存储 各个顶点之间的最短路径的长度 （其实就是这个图的邻接矩阵）\n    一个path列表 最开始都是-1 这个是动态规划的精髓  来表示两个顶点之间的中转点\n    这两个列表的框架都是一样的 都和图的邻接矩阵法差不多 \n刚开始初始化的时候都是-1 表示不允许任何的点进行中转  \n第二步 开始假设 如果a1点可以进行流通 那么会带来什么变化 如果可以使得a列表当中的数值变小那么就进行修改 并且在path表当中 给a表当中被修改的位置 映射的区域 给改成1（比如说 这次假设可以连通的点是1 就写1 如果是2就写2）\n用数学抽象表示就是 \n    \n    若 a(k-1)[i] [j] > a(k-1)[i] [k] + a(k-1)[k] [j]\n    则 a(k)[i] [j] = a(k-1)[i] [k] + a(k-1) [k] [j];\n    path(k)[i] [j] = k \n    否则 a(k) 和 path(k) 保持原值 \n    \n例如：\n    a(0)[0] [2] > a(0)[0] [1] + a(o)[1] [2] = 10\n    a(1)[0] [2] =10\n    path(1)[0] [2] = 1;\n//这个就是 让v0,v1进行中转之后的 //主要用到的是v1\n//我们在进行查询 两个点之间的路径的时候 就可以参考path 如果path的值有改变 用例子当中说就是从0到2的路径就是 0->1->2 因为中转点是1 这个每一个都要去查看 遇到复杂的 需要每两个节点都对应path进行检查\n代码实现\n'''\n//...准备工作 也就是a和path图标 \nfor(int k=0;k<n;k++){    //考虑以vk作为中转点\n    for(int i=0;i<n;i++){    //遍历整个矩阵 i为行号 j为列号\n        for(int j=0;j<n;j++){\n            if(a[i] [j] > a[i] [k] + a[k] [j]){   //以vk为中转点的路径最短\n                a[i] [j] = a[i] [k] + a[k] [j];   //更新最短路径长度\n                path[i] [j] = k;      //中转点\n            }\n        }\n    }\n}\n时间复杂度是o(v的三次方)\n空间复杂度是o(v的平方)\n'''\nfloyed算法可以解决 带有 负数的值 但是不能解决 负数参与构成了一条回路的图\n\n总结：\n    bfs算法 \n        可以：无权图\n        不可以： 带权图 带负权值的图 带负权值回路的图 \n        时间复杂度是o(v的平方)或者是o(v+e)//邻接表 \n        常用于 ： 求无权图的单源最短路径\n    dijkstra算法\n        可以：无权图 带权图\n        不可以： 带负权值的图 带负权值回路的图\n        时间复杂度是o(v的平方)\n        常用于：带权图的单源最短路径 \n    floyed算法\n        可以：无权图 带权图 带负权值的图\n        不可以： 带负权值回路的图\n        时间复杂度是o(v的三次方)\n        常用于：求带权图中各个顶点之间的最短路径\n",
+      "files": [
+        {
+          "path": "数据结构/57_最短路径问题_floyd算法.md",
+          "name": "57_最短路径问题_floyd算法.md",
+          "ext": ".md",
+          "size": 3306,
+          "content": "# 罗伯特·弗洛伊德 \n    1978年图灵奖得主 \n    发明了 floyed算法 堆排序算法\n\n# Floyed算法：求出每一对顶点之间的最短路径 \n\n## 使用***动态规划思想*** 将问题的求解分为多个阶段\n\n### 动态规划：\n- 对于n个顶点的图G，对任意一对顶点Vi->Vj之间的最短路径可以分为如下几个阶段：\n- #初始：不允许在其他顶点中转，最短路径是？\n- #0：若允许在V0中转，最短路径是？\n- #1：若允许在V0,V1中转，最短路径是？\n- #2：若允许在V0,V1,V2 ... Vn-1中转，最短路径是？\n\n做法：用两个列表 \n    一个A列表 用来存储 各个顶点之间的最短路径的长度 （其实就是这个图的邻接矩阵）\n    一个path列表 最开始都是-1 这个是动态规划的精髓  来表示两个顶点之间的中转点\n    这两个列表的框架都是一样的 都和图的邻接矩阵法差不多 \n刚开始初始化的时候都是-1 表示不允许任何的点进行中转  \n第二步 开始假设 如果A1点可以进行流通 那么会带来什么变化 如果可以使得A列表当中的数值变小那么就进行修改 并且在path表当中 给A表当中被修改的位置 映射的区域 给改成1（比如说 这次假设可以连通的点是1 就写1 如果是2就写2）\n用数学抽象表示就是 \n    \n    若 A(k-1)[i] [j] > A(k-1)[i] [k] + A(k-1)[k] [j]\n    则 A(k)[i] [j] = A(k-1)[i] [k] + A(k-1) [k] [j];\n    path(k)[i] [j] = k \n    否则 A(k) 和 path(k) 保持原值 \n    \n例如：\n    A(0)[0] [2] > A(0)[0] [1] + A(O)[1] [2] = 10\n    A(1)[0] [2] =10\n    path(1)[0] [2] = 1;\n//这个就是 让V0,V1进行中转之后的 //主要用到的是V1\n//我们在进行查询 两个点之间的路径的时候 就可以参考path 如果path的值有改变 用例子当中说就是从0到2的路径就是 0->1->2 因为中转点是1 这个每一个都要去查看 遇到复杂的 需要每两个节点都对应path进行检查\n代码实现\n'''\n//...准备工作 也就是A和path图标 \nfor(int k=0;k<n;k++){    //考虑以vk作为中转点\n    for(int i=0;i<n;i++){    //遍历整个矩阵 i为行号 j为列号\n        for(int j=0;j<n;j++){\n            if(A[i] [j] > A[i] [k] + A[k] [j]){   //以vk为中转点的路径最短\n                A[i] [j] = A[i] [k] + A[k] [j];   //更新最短路径长度\n                path[i] [j] = k;      //中转点\n            }\n        }\n    }\n}\n时间复杂度是O(V的三次方)\n空间复杂度是O(V的平方)\n'''\nfloyed算法可以解决 带有 负数的值 但是不能解决 负数参与构成了一条回路的图\n\n总结：\n    BFS算法 \n        可以：无权图\n        不可以： 带权图 带负权值的图 带负权值回路的图 \n        时间复杂度是O(V的平方)或者是O(V+E)//邻接表 \n        常用于 ： 求无权图的单源最短路径\n    Dijkstra算法\n        可以：无权图 带权图\n        不可以： 带负权值的图 带负权值回路的图\n        时间复杂度是O(V的平方)\n        常用于：带权图的单源最短路径 \n    floyed算法\n        可以：无权图 带权图 带负权值的图\n        不可以： 带负权值回路的图\n        时间复杂度是O(V的三次方)\n        常用于：求带权图中各个顶点之间的最短路径\n"
+        }
+      ]
+    }
+  ],
+  "orphans": [
+    {
+      "id": "orphan:README.md",
+      "subject": "根目录",
+      "path": "README.md",
+      "name": "README.md",
+      "ext": ".md",
+      "size": 219,
+      "content": "# 这个是我在学习408当中制作的笔记 我坚持每天更新\n## 学习路径 数据结构->计算机组成原理->OS->计算机网络\n## 本人搭配xmind进行学习 并且将这四门分类 欢迎大家参考"
+    }
+  ],
+  "stats": {
+    "files": 58,
+    "nodes": 57,
+    "subjects": 1,
+    "directories": 4,
+    "orphans": 1
+  }
+}

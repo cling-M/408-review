@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>408 复习站</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">408</span>
+      <div class="brand-text">
+        <h1>复习站</h1>
+        <p id="source-label" class="source-label">正在加载资料...</p>
+      </div>
+    </div>
+    <div id="top-stats" class="top-stats"></div>
+    <div class="top-actions">
+      <button id="btn-settings" class="btn btn-icon" title="复习设置">⚙</button>
+      <button id="btn-theme" class="btn btn-icon" title="切换明暗主题">◐</button>
+    </div>
+  </header>
+
+  <main class="layout" id="layout">
+    <aside class="sidebar">
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true"></span>
+        <input id="search" type="search" placeholder="搜索编号、标题、说明或代码内容" autocomplete="off">
+      </div>
+      <div id="subjects" class="subjects"></div>
+      <div class="batch-bar">
+        <button id="btn-prev" class="btn btn-xs">上一批</button>
+        <span id="batch-indicator" class="batch-indicator">1 / 1</span>
+        <button id="btn-next" class="btn btn-xs">下一批</button>
+      </div>
+      <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+      <div id="progress-text" class="progress-text"></div>
+      <div class="section-label" id="list-label">节点列表</div>
+      <div id="result-list" class="result-list"></div>
+      <div class="sidebar-foot">
+        <button id="btn-rescan" class="btn btn-block">重新扫描资料</button>
+      </div>
+    </aside>
+
+    <section class="reader">
+      <div class="reader-head">
+        <div class="reader-heading">
+          <span id="reader-code" class="reader-code"></span>
+          <div>
+            <h2 id="reader-title">代码与说明</h2>
+            <p id="reader-meta" class="muted">从左侧选择节点，查看对应说明与完整代码</p>
+          </div>
+        </div>
+        <div class="reader-actions">
+          <button id="btn-done" class="btn btn-sm">标记已复习</button>
+          <button id="btn-mode" class="btn btn-sm">渲染</button>
+          <button id="btn-copy" class="btn btn-sm">复制</button>
+          <button id="btn-download" class="btn btn-sm">下载</button>
+        </div>
+      </div>
+
+      <div id="explain-box" class="explain-box hidden">
+        <div class="explain-head">
+          <span class="explain-label">理解说明</span>
+          <span id="explain-file" class="explain-file"></span>
+        </div>
+        <p id="explain-text" class="explain-text"></p>
+      </div>
+
+      <div id="file-tabs" class="file-tabs"></div>
+
+      <div id="reader-body" class="reader-body">
+        <div class="empty-state">选择一个节点，立即查看说明与对应资料。</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="settings-mask" class="mask hidden">
+    <div class="dialog" role="dialog" aria-label="复习设置">
+      <div class="dialog-head">
+        <h2>复习设置</h2>
+        <button id="btn-close-settings" class="btn btn-icon">×</button>
+      </div>
+      <div class="dialog-body">
+        <label class="field">
+          <span>每轮复习节点数 <em id="batch-size-val">10</em></span>
+          <input id="batch-size" type="range" min="1" max="100" value="10">
+          <small>左栏列表按此数量分批显示</small>
+        </label>
+        <label class="field">
+          <span>显示节点上限 <em id="limit-val">0 = 全部</em></span>
+          <input id="node-limit" type="number" min="0" max="9999" value="0">
+          <small>0 显示全部动态生成的节点；也可只取前 N 个</small>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>起始编号</span>
+            <input id="num-from" type="number" min="0" placeholder="不限">
+          </label>
+          <label class="field">
+            <span>结束编号</span>
+            <input id="num-to" type="number" min="0" placeholder="不限">
+          </label>
+        </div>
+        <label class="check-field">
+          <input id="shuffle" type="checkbox">
+          <span>打乱节点顺序</span>
+        </label>
+        <div class="dialog-divider"></div>
+        <div class="settings-info" id="settings-info"></div>
+        <button id="btn-reset-progress" class="btn btn-danger">重置已复习进度</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
